@@ -173,12 +173,12 @@ export const Navbar: React.FC = () => {
             >
               {/* Header */}
               <div className="flex items-center justify-between pb-6 border-b border-border/80">
-                <span className="font-semibold text-[20px] tracking-[-0.02em] text-ink">
+                <span className="font-bold text-[24px] sm:text-[26px] tracking-[-0.03em] leading-tight text-ink">
                   {siteConfig.name}
                 </span>
                 <button
                   onClick={() => setSidebarOpen(false)}
-                  className="p-2.5 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-ink/40 transition-all shadow-xs"
+                  className="p-2.5 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-ink/40 transition-all shadow-xs flex-shrink-0"
                   aria-label="Close sidebar"
                 >
                   <X className="w-4 h-4" />
@@ -203,17 +203,17 @@ export const Navbar: React.FC = () => {
                       <Link
                         href={link.href}
                         onClick={() => setSidebarOpen(false)}
-                        className={`group flex items-center justify-between py-4 px-3 -mx-3 rounded-xl transition-all duration-200 ${
+                        className={`group flex items-center justify-between py-3.5 px-3 -mx-3 rounded-xl transition-all duration-200 ${
                           isActive
-                            ? 'text-ink font-semibold'
-                            : 'text-[#6F6B63] hover:text-ink hover:bg-black/[0.025] hover:translate-x-1.5'
+                            ? 'text-ink'
+                            : 'text-[#4A4740] hover:text-ink hover:bg-black/[0.025] hover:translate-x-1.5'
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           {isActive && (
-                            <span className="w-1.5 h-1.5 rounded-full bg-coffee inline-block" />
+                            <span className="w-2 h-2 rounded-full bg-coffee inline-block" />
                           )}
-                          <span className="text-[24px] sm:text-[26px] tracking-[-0.02em]">
+                          <span className="text-[26px] sm:text-[28px] font-bold tracking-[-0.03em]">
                             {link.label}
                           </span>
                         </div>
