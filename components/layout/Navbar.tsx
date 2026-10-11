@@ -111,9 +111,9 @@ export const Navbar: React.FC = () => {
             <div className="pointer-events-auto">
               <Link
                 href="/"
-                className={`font-bold text-2xl lg:text-[26px] tracking-tight text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center ${
+                className={`font-bold text-[28px] sm:text-[32px] md:text-[34px] lg:text-[36px] tracking-[-0.035em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center ${
                   isScrolled
-                    ? 'bg-surface/95 backdrop-blur-md px-5 py-2 rounded-pill border border-line shadow-xs'
+                    ? 'bg-surface/95 backdrop-blur-md px-5 py-2.5 rounded-pill border border-line shadow-xs'
                     : ''
                 }`}
               >
