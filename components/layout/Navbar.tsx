@@ -169,64 +169,51 @@ export const Navbar: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[400px] bg-[#FAF8F5] text-ink border-l border-border p-7 sm:p-9 flex flex-col justify-between shadow-[0_10px_60px_rgba(0,0,0,0.12)] overflow-y-auto"
+              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[380px] bg-[#FAF8F5] text-ink border-l border-border p-8 sm:p-10 flex flex-col justify-between shadow-[0_10px_60px_rgba(0,0,0,0.12)] overflow-y-auto"
             >
               {/* Header */}
-              <div className="flex items-center justify-between pb-5 border-b border-border">
+              <div className="flex items-center justify-between pb-6 border-b border-border/80">
                 <span className="font-semibold text-[20px] tracking-[-0.02em] text-ink">
                   {siteConfig.name}
                 </span>
                 <button
                   onClick={() => setSidebarOpen(false)}
-                  className="p-2 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-ink/40 transition-all shadow-xs"
+                  className="p-2.5 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-ink/40 transition-all shadow-xs"
                   aria-label="Close sidebar"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Navigation Links */}
-              <div className="py-6 my-auto space-y-0.5">
+              {/* Navigation Links - Generous, airy, balanced */}
+              <div className="py-10 my-auto space-y-2">
                 {navLinks.map((link, idx) => {
                   const isActive =
                     link.href === '/'
                       ? pathname === '/'
                       : pathname.startsWith(link.href);
-                  const indexNumber = `0${idx + 1}`;
 
                   return (
                     <motion.div
                       key={link.href}
-                      initial={{ opacity: 0, x: 16 }}
+                      initial={{ opacity: 0, x: 14 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.035, duration: 0.25 }}
+                      transition={{ delay: idx * 0.04, duration: 0.25 }}
                     >
                       <Link
                         href={link.href}
                         onClick={() => setSidebarOpen(false)}
-                        className={`group flex items-center justify-between py-3.5 border-b border-border/50 transition-all duration-200 ${
+                        className={`group flex items-center justify-between py-4 px-3 -mx-3 rounded-xl transition-all duration-200 ${
                           isActive
-                            ? 'text-ink'
-                            : 'text-[#6F6B63] hover:text-ink hover:translate-x-1.5'
+                            ? 'text-ink font-semibold'
+                            : 'text-[#6F6B63] hover:text-ink hover:bg-black/[0.025] hover:translate-x-1.5'
                         }`}
                       >
-                        <div className="flex items-center gap-4">
-                          <span
-                            className={`font-mono text-xs tracking-wider transition-colors ${
-                              isActive
-                                ? 'text-coffee font-semibold'
-                                : 'text-neutral-400 group-hover:text-ink'
-                            }`}
-                          >
-                            {indexNumber}
-                          </span>
-                          <span
-                            className={`text-[20px] sm:text-[22px] tracking-[-0.01em] transition-all ${
-                              isActive
-                                ? 'font-semibold text-ink'
-                                : 'font-medium text-[#504D46] group-hover:text-ink'
-                            }`}
-                          >
+                        <div className="flex items-center gap-3">
+                          {isActive && (
+                            <span className="w-1.5 h-1.5 rounded-full bg-coffee inline-block" />
+                          )}
+                          <span className="text-[24px] sm:text-[26px] tracking-[-0.02em]">
                             {link.label}
                           </span>
                         </div>
@@ -245,7 +232,7 @@ export const Navbar: React.FC = () => {
               </div>
 
               {/* Footer */}
-              <div className="pt-5 border-t border-border flex items-center justify-between text-[11px] text-muted">
+              <div className="pt-6 border-t border-border/80 flex items-center justify-between text-[11px] text-muted">
                 <span>Automated Systems · AI Architecture</span>
                 <span className="font-mono text-[11px] font-medium text-ink/70">EST. 2024</span>
               </div>
