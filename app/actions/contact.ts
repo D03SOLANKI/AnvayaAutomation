@@ -44,8 +44,23 @@ export async function submitContactAction(
 
     console.log('[Anvaya Contact Inquiry Received]', validated.data);
 
-    // Simulate standard server latency
-    await new Promise((resolve) => setTimeout(resolve, 800));
+    // Transmit lead directly to Google Sheet Webhook
+    const GOOGLE_SHEET_WEBHOOK_URL =
+      process.env.GOOGLE_SHEETS_WEBHOOK_URL ||
+      'https://script.google.com/macros/s/AKfycbzgdVLZl50XqHsAqND3ygu6OBArACh8VtNa1N1wptj8ZPGusAWJ4J5SSKW7sNB_A4W5VQ/exec';
+
+    try {
+      await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(validated.data),
+        redirect: 'follow',
+      });
+    } catch (sheetError) {
+      console.error('[Google Sheet Webhook Error]', sheetError);
+    }
 
     return {
       success: true,
