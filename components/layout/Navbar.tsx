@@ -228,8 +228,8 @@ export const Navbar: React.FC = () => {
 
               {/* Footer */}
               <div className="pt-6 border-t border-border/80 flex items-center justify-between text-[11px] text-muted">
-                <span>Automated Systems · AI Architecture</span>
-                <span className="font-mono text-[11px] font-medium text-ink/70">EST. 2024</span>
+                <span>© {siteConfig.name}</span>
+                <span className="font-mono text-[11px] font-medium text-ink/70">EST. 2026</span>
               </div>
             </motion.aside>
           </>
