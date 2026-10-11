@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/data/siteData';
 
 export const Navbar: React.FC = () => {
@@ -229,34 +229,6 @@ export const Navbar: React.FC = () => {
                     );
                   })}
                 </div>
-              </div>
-
-              {/* Sidebar Footer Touchpoints */}
-              <div className="pt-6 border-t border-white/10 space-y-5">
-                <div>
-                  <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-champagne block mb-1.5">
-                    Direct Contact
-                  </span>
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="text-sm font-semibold text-white hover:text-champagne transition-colors block"
-                  >
-                    {siteConfig.email}
-                  </a>
-                  <div className="text-xs text-[#A8A49B] mt-1.5 space-y-0.5">
-                    <div>+91 9313220796 · +91 9624865617</div>
-                    <div>{siteConfig.workingHours}</div>
-                  </div>
-                </div>
-
-                <Link
-                  href="/contact"
-                  onClick={() => setSidebarOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 bg-ivory text-black py-3.5 rounded-pill font-semibold text-sm hover:bg-white transition-all shadow-md"
-                >
-                  <span>Start a project</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </Link>
               </div>
             </motion.aside>
           </>
