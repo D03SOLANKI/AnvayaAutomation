@@ -107,11 +107,11 @@ export const Navbar: React.FC = () => {
       >
         <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12">
           <div className="flex items-center justify-between">
-            {/* Logo: Anvaya Automation with luxury glass backdrop when hovering while scrolled */}
-            <div className="pointer-events-auto">
+            {/* Logo: Anvaya Automation with subtle font increase */}
+            <div className="pointer-events-auto flex-1 flex justify-start">
               <Link
                 href="/"
-                className={`font-bold text-[28px] sm:text-[32px] md:text-[34px] lg:text-[36px] tracking-[-0.035em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center ${
+                className={`font-bold text-[24px] sm:text-[26px] lg:text-[28px] tracking-[-0.03em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center ${
                   isScrolled
                     ? 'bg-surface/95 backdrop-blur-md px-5 py-2.5 rounded-pill border border-line shadow-xs'
                     : ''
@@ -153,15 +153,8 @@ export const Navbar: React.FC = () => {
               })}
             </nav>
 
-            {/* Luxury CTA Button */}
-            <div className="hidden md:flex items-center pointer-events-auto">
-              <Link
-                href="/contact"
-                className="luxury-btn-light rounded-pill px-6 py-2.5 text-[14px] font-semibold whitespace-nowrap shadow-xs"
-              >
-                Get in touch
-              </Link>
-            </div>
+            {/* Empty desktop spacer on right to ensure centered pill alignment */}
+            <div className="hidden md:flex flex-1 justify-end pointer-events-none" aria-hidden="true" />
 
             {/* Mobile Menu Toggle Button: Min 44px tap target */}
             <div className="flex md:hidden items-center gap-2 pointer-events-auto">

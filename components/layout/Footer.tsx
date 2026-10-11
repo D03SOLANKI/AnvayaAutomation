@@ -172,7 +172,7 @@ export const Footer: React.FC = () => {
 
         {/* Oversized Brand Watermark: ANVAYA on Line 1, AUTOMATION on Line 2 (Identical font color and boldness) */}
         <div className="select-none text-left overflow-hidden pt-12 pb-6 border-b border-white/5">
-          <div className="font-bold tracking-tight uppercase leading-[0.84] text-[#222222] text-[clamp(3.25rem,12vw,150px)] space-y-1">
+          <div className="font-bold tracking-tight uppercase leading-[0.88] text-[#222222] text-[clamp(2.75rem,9.5vw,120px)] space-y-1">
             <div className="tracking-tight text-[#222222]">ANVAYA</div>
             <div className="tracking-tight text-[#222222]">AUTOMATION</div>
           </div>
