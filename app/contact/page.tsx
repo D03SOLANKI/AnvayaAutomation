@@ -139,7 +139,7 @@ export default function ContactPage() {
 
                 <div className="p-6 rounded-[22px] bg-white/70 border border-line text-xs sm:text-sm text-muted leading-relaxed mt-4">
                   <strong className="text-ink block mb-1 font-bold">Our Response Commitment</strong>
-                  You will speak directly with an engineer or systems architect. We never send sales reps or automated follow-up sequences.
+                  Talk directly with the people who build, decide, and deliver. No sales reps, no automated follow-ups—just real conversations with our owner, decision-makers, or engineers.
                 </div>
               </div>
             </FadeUp>
