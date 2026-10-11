@@ -203,20 +203,15 @@ export const Navbar: React.FC = () => {
                       <Link
                         href={link.href}
                         onClick={() => setSidebarOpen(false)}
-                        className={`group flex items-center justify-between py-3.5 px-3 -mx-3 rounded-xl transition-all duration-200 ${
+                        className={`group flex items-center justify-between py-3 px-4 rounded-pill transition-all duration-200 ${
                           isActive
-                            ? 'text-ink'
-                            : 'text-[#4A4740] hover:text-ink hover:bg-black/[0.025] hover:translate-x-1.5'
+                            ? 'bg-black/[0.06] border border-black/[0.08] text-ink shadow-xs'
+                            : 'text-[#6F6B63] hover:text-ink hover:bg-black/[0.03] hover:translate-x-1'
                         }`}
                       >
-                        <div className="flex items-center gap-3">
-                          {isActive && (
-                            <span className="w-2 h-2 rounded-full bg-coffee inline-block" />
-                          )}
-                          <span className="text-[26px] sm:text-[28px] font-bold tracking-[-0.03em]">
-                            {link.label}
-                          </span>
-                        </div>
+                        <span className="text-[24px] sm:text-[26px] font-bold tracking-[-0.03em]">
+                          {link.label}
+                        </span>
 
                         <ArrowUpRight
                           className={`w-4 h-4 transition-all duration-200 ${
