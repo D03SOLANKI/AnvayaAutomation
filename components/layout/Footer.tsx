@@ -25,9 +25,6 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-white/10 items-start">
           {/* Left Column (5 cols): Heading & Direct Inquiry */}
           <div className="lg:col-span-5 space-y-6">
-            <span className="text-[12px] uppercase tracking-[0.14em] font-medium text-champagne block">
-              [ Connect With Studio ]
-            </span>
             <h3 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.04] max-w-md">
               Let&apos;s build what&apos;s next.
             </h3>
