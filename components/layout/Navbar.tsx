@@ -169,21 +169,16 @@ export const Navbar: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[420px] bg-[#FAF8F5] text-ink border-l border-border p-8 sm:p-10 flex flex-col justify-between shadow-[0_10px_60px_rgba(0,0,0,0.12)] overflow-y-auto"
+              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[400px] bg-[#FAF8F5] text-ink border-l border-border p-7 sm:p-9 flex flex-col justify-between shadow-[0_10px_60px_rgba(0,0,0,0.12)] overflow-y-auto"
             >
               {/* Header */}
-              <div className="flex items-center justify-between pb-6 border-b border-border">
-                <div className="flex flex-col">
-                  <span className="font-bold text-lg tracking-tight text-ink">
-                    {siteConfig.name}
-                  </span>
-                  <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-muted mt-0.5">
-                    Studio Directory
-                  </span>
-                </div>
+              <div className="flex items-center justify-between pb-5 border-b border-border">
+                <span className="font-semibold text-[20px] tracking-[-0.02em] text-ink">
+                  {siteConfig.name}
+                </span>
                 <button
                   onClick={() => setSidebarOpen(false)}
-                  className="p-2.5 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-ink/30 transition-all shadow-xs"
+                  className="p-2 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-ink/40 transition-all shadow-xs"
                   aria-label="Close sidebar"
                 >
                   <X className="w-4 h-4" />
@@ -191,7 +186,7 @@ export const Navbar: React.FC = () => {
               </div>
 
               {/* Navigation Links */}
-              <div className="py-6 my-auto space-y-1">
+              <div className="py-6 my-auto space-y-0.5">
                 {navLinks.map((link, idx) => {
                   const isActive =
                     link.href === '/'
@@ -209,10 +204,10 @@ export const Navbar: React.FC = () => {
                       <Link
                         href={link.href}
                         onClick={() => setSidebarOpen(false)}
-                        className={`group flex items-center justify-between py-3.5 border-b border-border/60 transition-all duration-200 ${
+                        className={`group flex items-center justify-between py-3.5 border-b border-border/50 transition-all duration-200 ${
                           isActive
                             ? 'text-ink'
-                            : 'text-[#6F6B63] hover:text-ink hover:translate-x-1'
+                            : 'text-[#6F6B63] hover:text-ink hover:translate-x-1.5'
                         }`}
                       >
                         <div className="flex items-center gap-4">
@@ -226,30 +221,23 @@ export const Navbar: React.FC = () => {
                             {indexNumber}
                           </span>
                           <span
-                            className={`text-[22px] sm:text-[24px] tracking-tight transition-all ${
+                            className={`text-[20px] sm:text-[22px] tracking-[-0.01em] transition-all ${
                               isActive
                                 ? 'font-semibold text-ink'
-                                : 'font-normal text-[#504D46] group-hover:text-ink'
+                                : 'font-medium text-[#504D46] group-hover:text-ink'
                             }`}
                           >
                             {link.label}
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2">
-                          {isActive && (
-                            <span className="text-[11px] font-mono uppercase tracking-widest text-muted px-2 py-0.5 bg-border/50 rounded-full">
-                              Active
-                            </span>
-                          )}
-                          <ArrowUpRight
-                            className={`w-4 h-4 transition-all duration-200 ${
-                              isActive
-                                ? 'text-ink opacity-100'
-                                : 'text-muted opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-ink'
-                            }`}
-                          />
-                        </div>
+                        <ArrowUpRight
+                          className={`w-4 h-4 transition-all duration-200 ${
+                            isActive
+                              ? 'text-ink opacity-100 translate-x-0'
+                              : 'text-neutral-400 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-ink'
+                          }`}
+                        />
                       </Link>
                     </motion.div>
                   );
@@ -257,7 +245,7 @@ export const Navbar: React.FC = () => {
               </div>
 
               {/* Footer */}
-              <div className="pt-6 border-t border-border flex items-center justify-between text-xs text-muted">
+              <div className="pt-5 border-t border-border flex items-center justify-between text-[11px] text-muted">
                 <span>Automated Systems · AI Architecture</span>
                 <span className="font-mono text-[11px] font-medium text-ink/70">EST. 2024</span>
               </div>
