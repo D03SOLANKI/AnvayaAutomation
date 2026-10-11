@@ -1,66 +1,41 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { siteConfig } from '@/data/siteData';
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      const scrolled = currentScrollY > 20;
-      setIsScrolled(scrolled);
-      // Immediately hide when scrolling down unless cursor is actively inside the top 75px
-      setIsHovered(false);
+      // Navbar is only visible at the very top of the page (scrollY <= 20)
+      setIsScrolled(window.scrollY > 20);
     };
 
-    const handleMouseMove = (e: MouseEvent) => {
-      // ONLY reveal navbar when cursor is pointed within the top 75px of the viewport
-      if (e.clientY <= 75) {
-        setIsHovered(true);
-      } else {
-        setIsHovered(false);
-      }
-    };
-
-    const handleMouseLeaveWindow = () => {
-      // If cursor leaves the browser window, immediately hide the hovered navbar
-      setIsHovered(false);
-    };
-
-    // Initial check
     setIsScrolled(window.scrollY > 20);
-
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    document.addEventListener('mouseleave', handleMouseLeaveWindow);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('mouseleave', handleMouseLeaveWindow);
     };
   }, []);
 
-  // Close mobile menu on route change
+  // Close sidebar on route change
   useEffect(() => {
-    setMobileMenuOpen(false);
+    setSidebarOpen(false);
   }, [pathname]);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body scroll when sidebar is open
   useEffect(() => {
-    if (mobileMenuOpen) {
+    if (sidebarOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -68,7 +43,7 @@ export const Navbar: React.FC = () => {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [mobileMenuOpen]);
+  }, [sidebarOpen]);
 
   const navLinks = [
     { label: 'Home', href: '/' },
@@ -79,49 +54,34 @@ export const Navbar: React.FC = () => {
     { label: 'Contact', href: '/contact' },
   ];
 
-  // Strictly controlled visibility:
-  // - Top of page (!isScrolled): Visible
-  // - Scrolled: STRICTLY HIDDEN UNLESS cursor is actively pointing into top navbar area (isHovered)
-  // - Mobile menu open or keyboard focused: Visible
-  const isVisible = !isScrolled || isHovered || mobileMenuOpen || isFocused;
+  // Navbar is strictly visible ONLY at the very top of the page
+  const isNavbarVisible = !isScrolled;
 
   return (
     <>
-      {/* Main Navbar Header */}
+      {/* Main Navbar Header: Visible ONLY at the top of the page. Hidden completely on scroll. */}
       <motion.header
         initial={{ y: 0, opacity: 1 }}
         animate={{
-          y: isVisible ? 0 : -120,
-          opacity: isVisible ? 1 : 0,
+          y: isNavbarVisible ? 0 : -120,
+          opacity: isNavbarVisible ? 1 : 0,
         }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        onFocus={() => setIsFocused(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node)) {
-            setIsFocused(false);
-          }
-        }}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
         className="fixed top-0 left-0 right-0 z-50 pointer-events-none py-5 md:py-6"
       >
         <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12">
           <div className="flex items-center justify-between">
-            {/* Logo: Anvaya Automation with subtle font increase */}
+            {/* Logo */}
             <div className="pointer-events-auto flex-1 flex justify-start">
               <Link
                 href="/"
-                className={`font-bold text-[24px] sm:text-[26px] lg:text-[28px] tracking-[-0.03em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center ${
-                  isScrolled
-                    ? 'bg-surface/95 backdrop-blur-md px-5 py-2.5 rounded-pill border border-line shadow-xs'
-                    : ''
-                }`}
+                className="font-bold text-[24px] sm:text-[26px] lg:text-[28px] tracking-[-0.03em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center"
               >
                 Anvaya Automation
               </Link>
             </div>
 
-            {/* Desktop Floating Pill Navbar with Generous Padding & Gaps */}
+            {/* Desktop Floating Pill Navbar */}
             <nav
               aria-label="Primary Navigation"
               className="hidden md:flex items-center gap-2 lg:gap-3 bg-surface/90 backdrop-blur-md border border-line rounded-pill p-2 shadow-[0_4px_24px_rgba(0,0,0,0.04)] pointer-events-auto"
@@ -153,84 +113,143 @@ export const Navbar: React.FC = () => {
               })}
             </nav>
 
-            {/* Empty desktop spacer on right to ensure centered pill alignment */}
-            <div className="hidden md:flex flex-1 justify-end pointer-events-none" aria-hidden="true" />
-
-            {/* Mobile Menu Toggle Button: Min 44px tap target */}
-            <div className="flex md:hidden items-center gap-2 pointer-events-auto">
+            {/* Top Right Three-Line Sidebar Trigger Button */}
+            <div className="flex-1 flex justify-end items-center pointer-events-auto">
               <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="px-5 py-2.5 min-h-[44px] min-w-[70px] rounded-pill border border-line bg-surface/95 backdrop-blur-md text-ink text-xs font-semibold tracking-wide uppercase flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform"
-                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-                aria-expanded={mobileMenuOpen}
+                onClick={() => setSidebarOpen(true)}
+                className="p-2.5 sm:px-4 sm:py-2.5 rounded-pill border border-line bg-surface/90 backdrop-blur-md text-ink hover:bg-ink hover:text-ivory transition-all duration-200 flex items-center gap-2 shadow-xs"
+                aria-label="Open sidebar menu"
               >
-                {mobileMenuOpen ? (
-                  <>
-                    <X className="w-4 h-4" />
-                    <span>Close</span>
-                  </>
-                ) : (
-                  <span>Menu</span>
-                )}
+                <Menu className="w-5 h-5" />
+                <span className="hidden sm:inline text-xs font-semibold tracking-wider uppercase">Menu</span>
               </button>
             </div>
           </div>
         </div>
       </motion.header>
 
-      {/* Fullscreen Mobile Menu Overlay */}
+      {/* Scrolled Floating Three-Line Button: Clean, discreet floating button when navbar is scrolled out of view */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {isScrolled && !sidebarOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-bg/98 backdrop-blur-xl md:hidden flex flex-col justify-between p-8 pt-28"
+            initial={{ opacity: 0, scale: 0.8, y: -20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: -20 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="fixed top-5 right-6 md:right-12 z-50 pointer-events-auto"
           >
-            <div className="flex flex-col space-y-6">
-              <span className="quiet-tag block">[ Navigation ]</span>
-              {navLinks.map((link, idx) => {
-                const isActive =
-                  link.href === '/'
-                    ? pathname === '/'
-                    : pathname.startsWith(link.href);
-
-                return (
-                  <motion.div
-                    key={link.href}
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05, duration: 0.3 }}
-                  >
-                    <Link
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`text-3xl font-bold tracking-tight block py-1.5 transition-colors ${
-                        isActive ? 'text-ink' : 'text-muted hover:text-ink'
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            <div className="pt-8 border-t border-line space-y-4">
-              <Link
-                href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2 bg-ink text-ivory py-4 rounded-pill font-medium text-sm min-h-[44px]"
-              >
-                <span>Get in touch</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </Link>
-              <div className="text-center text-xs tracking-wider uppercase text-muted py-2 font-medium">
-                contact@anvayaautomation.com
-              </div>
-            </div>
+            <button
+              onClick={() => setSidebarOpen(true)}
+              className="p-3 rounded-full border border-line bg-surface/95 backdrop-blur-xl text-ink hover:bg-ink hover:text-ivory transition-all shadow-md flex items-center justify-center active:scale-95"
+              aria-label="Open navigation sidebar"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
           </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Three-Line Slide-out Sidebar Drawer */}
+      <AnimatePresence>
+        {sidebarOpen && (
+          <>
+            {/* Dark Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              onClick={() => setSidebarOpen(false)}
+              className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-xs"
+              aria-hidden="true"
+            />
+
+            {/* Sidebar Pane */}
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[420px] bg-bg/98 backdrop-blur-2xl border-l border-line p-8 sm:p-10 flex flex-col justify-between shadow-2xl overflow-y-auto"
+            >
+              {/* Sidebar Header */}
+              <div>
+                <div className="flex items-center justify-between pb-6 border-b border-line">
+                  <span className="font-bold text-xl tracking-tight text-ink">
+                    {siteConfig.name}
+                  </span>
+                  <button
+                    onClick={() => setSidebarOpen(false)}
+                    className="p-2.5 rounded-full border border-line text-ink hover:bg-ink hover:text-ivory transition-colors"
+                    aria-label="Close sidebar"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Directory Navigation */}
+                <div className="py-8 space-y-4">
+                  <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-muted block mb-3">
+                    Studio Directory
+                  </span>
+                  {navLinks.map((link, idx) => {
+                    const isActive =
+                      link.href === '/'
+                        ? pathname === '/'
+                        : pathname.startsWith(link.href);
+
+                    return (
+                      <motion.div
+                        key={link.href}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.04, duration: 0.3 }}
+                      >
+                        <Link
+                          href={link.href}
+                          onClick={() => setSidebarOpen(false)}
+                          className={`group flex items-center justify-between py-2 text-2xl font-bold tracking-tight transition-colors ${
+                            isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                          }`}
+                        >
+                          <span>{link.label}</span>
+                          <ArrowUpRight className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`} />
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Sidebar Footer Touchpoints */}
+              <div className="pt-6 border-t border-line space-y-5">
+                <div>
+                  <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-muted block mb-1">
+                    Direct Contact
+                  </span>
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="text-sm font-semibold text-ink hover:underline block"
+                  >
+                    {siteConfig.email}
+                  </a>
+                  <div className="text-xs text-muted mt-1 space-y-0.5">
+                    <div>+91 9313220796 · +91 9624865617</div>
+                    <div>{siteConfig.workingHours}</div>
+                  </div>
+                </div>
+
+                <Link
+                  href="/contact"
+                  onClick={() => setSidebarOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 bg-ink text-ivory py-3.5 rounded-pill font-semibold text-sm hover:bg-neutral-800 transition-colors shadow-sm"
+                >
+                  <span>Start a project</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </motion.aside>
+          </>
         )}
       </AnimatePresence>
     </>
