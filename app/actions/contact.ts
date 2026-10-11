@@ -7,7 +7,6 @@ const contactSchema = z.object({
   email: z.string().email('Please enter a valid business email address.'),
   company: z.string().optional(),
   services: z.array(z.string()).min(1, 'Please select at least one service you are interested in.'),
-  budget: z.string().optional(),
   message: z.string().min(10, 'Please share a brief note about your project (at least 10 characters).'),
 });
 
@@ -29,7 +28,6 @@ export async function submitContactAction(
       email: formData.get('email') as string,
       company: (formData.get('company') as string) || undefined,
       services: formData.getAll('services') as string[],
-      budget: (formData.get('budget') as string) || undefined,
       message: formData.get('message') as string,
     };
 
