@@ -113,22 +113,21 @@ export const Navbar: React.FC = () => {
               })}
             </nav>
 
-            {/* Top Right Three-Line Sidebar Trigger Button */}
+            {/* Top Right: Empty on desktop to keep navigation pill centered; mobile keeps subtle icon */}
             <div className="flex-1 flex justify-end items-center pointer-events-auto">
               <button
                 onClick={() => setSidebarOpen(true)}
-                className="p-2.5 sm:px-4 sm:py-2.5 rounded-pill border border-line bg-surface/90 backdrop-blur-md text-ink hover:bg-ink hover:text-ivory transition-all duration-200 flex items-center gap-2 shadow-xs"
-                aria-label="Open sidebar menu"
+                className="flex md:hidden p-2.5 rounded-full border border-line bg-surface/90 text-ink shadow-xs"
+                aria-label="Open navigation menu"
               >
                 <Menu className="w-5 h-5" />
-                <span className="hidden sm:inline text-xs font-semibold tracking-wider uppercase">Menu</span>
               </button>
             </div>
           </div>
         </div>
       </motion.header>
 
-      {/* Scrolled Floating Three-Line Button: Clean, discreet floating button when navbar is scrolled out of view */}
+      {/* Floating Three-Line Button: Appears strictly when scrolled down */}
       <AnimatePresence>
         {isScrolled && !sidebarOpen && (
           <motion.div
