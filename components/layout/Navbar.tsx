@@ -152,46 +152,46 @@ export const Navbar: React.FC = () => {
       <AnimatePresence>
         {sidebarOpen && (
           <>
-            {/* Dark Backdrop */}
+            {/* Backdrop: Clean subtle blur with soft tint */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
               onClick={() => setSidebarOpen(false)}
-              className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
+              className="fixed inset-0 z-[60] bg-black/30 backdrop-blur-xs"
               aria-hidden="true"
             />
 
-            {/* Sidebar Pane: Deep Luxury Obsidian with Architectural Monospace Indexing */}
+            {/* Sidebar Pane: Clean Alabaster / Warm Porcelain Studio Drawer */}
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[420px] bg-[#111111]/98 backdrop-blur-2xl text-ivory border-l border-white/10 p-8 sm:p-10 flex flex-col justify-between shadow-[0_0_80px_rgba(0,0,0,0.8)] overflow-y-auto"
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[420px] bg-[#FAF8F5] text-ink border-l border-border p-8 sm:p-10 flex flex-col justify-between shadow-[0_10px_60px_rgba(0,0,0,0.12)] overflow-y-auto"
             >
-              {/* Top Header */}
-              <div className="flex items-center justify-between pb-6 border-b border-white/10">
+              {/* Header */}
+              <div className="flex items-center justify-between pb-6 border-b border-border">
                 <div className="flex flex-col">
-                  <span className="font-semibold text-lg tracking-tight text-white">
+                  <span className="font-bold text-lg tracking-tight text-ink">
                     {siteConfig.name}
                   </span>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#8E8B82] mt-0.5">
-                    Engineering & Design Studio
+                  <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-muted mt-0.5">
+                    Studio Directory
                   </span>
                 </div>
                 <button
                   onClick={() => setSidebarOpen(false)}
-                  className="p-2 rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white/40 hover:bg-white/5 transition-all"
+                  className="p-2.5 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-ink/30 transition-all shadow-xs"
                   aria-label="Close sidebar"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Middle Navigation - Refined, Editorial & Balanced */}
-              <div className="py-8 my-auto space-y-1">
+              {/* Navigation Links */}
+              <div className="py-6 my-auto space-y-1">
                 {navLinks.map((link, idx) => {
                   const isActive =
                     link.href === '/'
@@ -202,53 +202,64 @@ export const Navbar: React.FC = () => {
                   return (
                     <motion.div
                       key={link.href}
-                      initial={{ opacity: 0, x: 20 }}
+                      initial={{ opacity: 0, x: 16 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.04, duration: 0.28 }}
+                      transition={{ delay: idx * 0.035, duration: 0.25 }}
                     >
                       <Link
                         href={link.href}
                         onClick={() => setSidebarOpen(false)}
-                        className={`group flex items-baseline justify-between py-3.5 border-b border-white/[0.06] transition-all duration-200 ${
+                        className={`group flex items-center justify-between py-3.5 border-b border-border/60 transition-all duration-200 ${
                           isActive
-                            ? 'text-white'
-                            : 'text-[#9E9B93] hover:text-white hover:translate-x-1.5'
+                            ? 'text-ink'
+                            : 'text-[#6F6B63] hover:text-ink hover:translate-x-1'
                         }`}
                       >
-                        <div className="flex items-baseline gap-4">
+                        <div className="flex items-center gap-4">
                           <span
-                            className={`font-mono text-xs tracking-widest transition-colors ${
-                              isActive ? 'text-champagne font-semibold' : 'text-[#66645E] group-hover:text-champagne'
+                            className={`font-mono text-xs tracking-wider transition-colors ${
+                              isActive
+                                ? 'text-coffee font-semibold'
+                                : 'text-neutral-400 group-hover:text-ink'
                             }`}
                           >
                             {indexNumber}
                           </span>
                           <span
-                            className={`text-2xl sm:text-[26px] tracking-tight transition-colors ${
-                              isActive ? 'font-medium text-white' : 'font-light text-[#C4C0B6] group-hover:text-white'
+                            className={`text-[22px] sm:text-[24px] tracking-tight transition-all ${
+                              isActive
+                                ? 'font-semibold text-ink'
+                                : 'font-normal text-[#504D46] group-hover:text-ink'
                             }`}
                           >
                             {link.label}
                           </span>
                         </div>
 
-                        <ArrowUpRight
-                          className={`w-4 h-4 text-champagne transition-all duration-200 ${
-                            isActive
-                              ? 'opacity-100 translate-x-0'
-                              : 'opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0'
-                          }`}
-                        />
+                        <div className="flex items-center gap-2">
+                          {isActive && (
+                            <span className="text-[11px] font-mono uppercase tracking-widest text-muted px-2 py-0.5 bg-border/50 rounded-full">
+                              Active
+                            </span>
+                          )}
+                          <ArrowUpRight
+                            className={`w-4 h-4 transition-all duration-200 ${
+                              isActive
+                                ? 'text-ink opacity-100'
+                                : 'text-muted opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-ink'
+                            }`}
+                          />
+                        </div>
                       </Link>
                     </motion.div>
                   );
                 })}
               </div>
 
-              {/* Bottom Subtle Signature */}
-              <div className="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-[#7A7770]">
+              {/* Footer */}
+              <div className="pt-6 border-t border-border flex items-center justify-between text-xs text-muted">
                 <span>Automated Systems · AI Architecture</span>
-                <span className="font-mono text-[11px] text-[#A8A49B]">EST. 2024</span>
+                <span className="font-mono text-[11px] font-medium text-ink/70">EST. 2024</span>
               </div>
             </motion.aside>
           </>
