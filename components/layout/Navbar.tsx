@@ -163,72 +163,92 @@ export const Navbar: React.FC = () => {
               aria-hidden="true"
             />
 
-            {/* Sidebar Pane: Deep Luxury Charcoal with Ivory & Champagne Typography */}
+            {/* Sidebar Pane: Deep Luxury Obsidian with Architectural Monospace Indexing */}
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[420px] bg-[#141414] text-ivory border-l border-white/10 p-8 sm:p-10 flex flex-col justify-between shadow-[0_0_80px_rgba(0,0,0,0.6)] overflow-y-auto"
+              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[420px] bg-[#111111]/98 backdrop-blur-2xl text-ivory border-l border-white/10 p-8 sm:p-10 flex flex-col justify-between shadow-[0_0_80px_rgba(0,0,0,0.8)] overflow-y-auto"
             >
-              {/* Sidebar Header */}
-              <div>
-                <div className="flex items-center justify-between pb-6 border-b border-white/10">
-                  <span className="font-bold text-xl tracking-tight text-ivory">
+              {/* Top Header */}
+              <div className="flex items-center justify-between pb-6 border-b border-white/10">
+                <div className="flex flex-col">
+                  <span className="font-semibold text-lg tracking-tight text-white">
                     {siteConfig.name}
                   </span>
-                  <button
-                    onClick={() => setSidebarOpen(false)}
-                    className="p-2.5 rounded-full border border-white/15 text-white/80 hover:bg-white hover:text-black transition-colors"
-                    aria-label="Close sidebar"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-
-                {/* Directory Navigation */}
-                <div className="py-8 space-y-4">
-                  <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-champagne block mb-4">
-                    Studio Directory
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#8E8B82] mt-0.5">
+                    Engineering & Design Studio
                   </span>
-                  {navLinks.map((link, idx) => {
-                    const isActive =
-                      link.href === '/'
-                        ? pathname === '/'
-                        : pathname.startsWith(link.href);
+                </div>
+                <button
+                  onClick={() => setSidebarOpen(false)}
+                  className="p-2 rounded-full border border-white/15 text-white/70 hover:text-white hover:border-white/40 hover:bg-white/5 transition-all"
+                  aria-label="Close sidebar"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
 
-                    return (
-                      <motion.div
-                        key={link.href}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.04, duration: 0.3 }}
+              {/* Middle Navigation - Refined, Editorial & Balanced */}
+              <div className="py-8 my-auto space-y-1">
+                {navLinks.map((link, idx) => {
+                  const isActive =
+                    link.href === '/'
+                      ? pathname === '/'
+                      : pathname.startsWith(link.href);
+                  const indexNumber = `0${idx + 1}`;
+
+                  return (
+                    <motion.div
+                      key={link.href}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.04, duration: 0.28 }}
+                    >
+                      <Link
+                        href={link.href}
+                        onClick={() => setSidebarOpen(false)}
+                        className={`group flex items-baseline justify-between py-3.5 border-b border-white/[0.06] transition-all duration-200 ${
+                          isActive
+                            ? 'text-white'
+                            : 'text-[#9E9B93] hover:text-white hover:translate-x-1.5'
+                        }`}
                       >
-                        <Link
-                          href={link.href}
-                          onClick={() => setSidebarOpen(false)}
-                          className={`group flex items-center justify-between py-2.5 text-2xl font-bold tracking-tight transition-all ${
-                            isActive
-                              ? 'text-white'
-                              : 'text-[#A8A49B] hover:text-white hover:translate-x-1'
-                          }`}
-                        >
-                          <span className="flex items-center gap-3">
-                            {isActive && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-champagne inline-block" />
-                            )}
+                        <div className="flex items-baseline gap-4">
+                          <span
+                            className={`font-mono text-xs tracking-widest transition-colors ${
+                              isActive ? 'text-champagne font-semibold' : 'text-[#66645E] group-hover:text-champagne'
+                            }`}
+                          >
+                            {indexNumber}
+                          </span>
+                          <span
+                            className={`text-2xl sm:text-[26px] tracking-tight transition-colors ${
+                              isActive ? 'font-medium text-white' : 'font-light text-[#C4C0B6] group-hover:text-white'
+                            }`}
+                          >
                             {link.label}
                           </span>
-                          <ArrowUpRight
-                            className={`w-4 h-4 text-champagne transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                              isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-                            }`}
-                          />
-                        </Link>
-                      </motion.div>
-                    );
-                  })}
-                </div>
+                        </div>
+
+                        <ArrowUpRight
+                          className={`w-4 h-4 text-champagne transition-all duration-200 ${
+                            isActive
+                              ? 'opacity-100 translate-x-0'
+                              : 'opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0'
+                          }`}
+                        />
+                      </Link>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Bottom Subtle Signature */}
+              <div className="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-[#7A7770]">
+                <span>Automated Systems · AI Architecture</span>
+                <span className="font-mono text-[11px] text-[#A8A49B]">EST. 2024</span>
               </div>
             </motion.aside>
           </>
