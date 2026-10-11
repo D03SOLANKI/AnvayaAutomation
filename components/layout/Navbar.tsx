@@ -148,7 +148,7 @@ export const Navbar: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Three-Line Slide-out Sidebar Drawer */}
+      {/* Three-Line Slide-out Sidebar Drawer: Luxury Obsidian & Champagne Palette */}
       <AnimatePresence>
         {sidebarOpen && (
           <>
@@ -159,27 +159,27 @@ export const Navbar: React.FC = () => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={() => setSidebarOpen(false)}
-              className="fixed inset-0 z-[60] bg-black/40 backdrop-blur-xs"
+              className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm"
               aria-hidden="true"
             />
 
-            {/* Sidebar Pane */}
+            {/* Sidebar Pane: Deep Luxury Charcoal with Ivory & Champagne Typography */}
             <motion.aside
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[420px] bg-bg/98 backdrop-blur-2xl border-l border-line p-8 sm:p-10 flex flex-col justify-between shadow-2xl overflow-y-auto"
+              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[420px] bg-[#141414] text-ivory border-l border-white/10 p-8 sm:p-10 flex flex-col justify-between shadow-[0_0_80px_rgba(0,0,0,0.6)] overflow-y-auto"
             >
               {/* Sidebar Header */}
               <div>
-                <div className="flex items-center justify-between pb-6 border-b border-line">
-                  <span className="font-bold text-xl tracking-tight text-ink">
+                <div className="flex items-center justify-between pb-6 border-b border-white/10">
+                  <span className="font-bold text-xl tracking-tight text-ivory">
                     {siteConfig.name}
                   </span>
                   <button
                     onClick={() => setSidebarOpen(false)}
-                    className="p-2.5 rounded-full border border-line text-ink hover:bg-ink hover:text-ivory transition-colors"
+                    className="p-2.5 rounded-full border border-white/15 text-white/80 hover:bg-white hover:text-black transition-colors"
                     aria-label="Close sidebar"
                   >
                     <X className="w-5 h-5" />
@@ -188,7 +188,7 @@ export const Navbar: React.FC = () => {
 
                 {/* Directory Navigation */}
                 <div className="py-8 space-y-4">
-                  <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-muted block mb-3">
+                  <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-champagne block mb-4">
                     Studio Directory
                   </span>
                   {navLinks.map((link, idx) => {
@@ -207,12 +207,23 @@ export const Navbar: React.FC = () => {
                         <Link
                           href={link.href}
                           onClick={() => setSidebarOpen(false)}
-                          className={`group flex items-center justify-between py-2 text-2xl font-bold tracking-tight transition-colors ${
-                            isActive ? 'text-ink' : 'text-muted hover:text-ink'
+                          className={`group flex items-center justify-between py-2.5 text-2xl font-bold tracking-tight transition-all ${
+                            isActive
+                              ? 'text-white'
+                              : 'text-[#A8A49B] hover:text-white hover:translate-x-1'
                           }`}
                         >
-                          <span>{link.label}</span>
-                          <ArrowUpRight className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`} />
+                          <span className="flex items-center gap-3">
+                            {isActive && (
+                              <span className="w-1.5 h-1.5 rounded-full bg-champagne inline-block" />
+                            )}
+                            {link.label}
+                          </span>
+                          <ArrowUpRight
+                            className={`w-4 h-4 text-champagne transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                              isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                            }`}
+                          />
                         </Link>
                       </motion.div>
                     );
@@ -221,18 +232,18 @@ export const Navbar: React.FC = () => {
               </div>
 
               {/* Sidebar Footer Touchpoints */}
-              <div className="pt-6 border-t border-line space-y-5">
+              <div className="pt-6 border-t border-white/10 space-y-5">
                 <div>
-                  <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-muted block mb-1">
+                  <span className="text-[11px] font-semibold tracking-[0.16em] uppercase text-champagne block mb-1.5">
                     Direct Contact
                   </span>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="text-sm font-semibold text-ink hover:underline block"
+                    className="text-sm font-semibold text-white hover:text-champagne transition-colors block"
                   >
                     {siteConfig.email}
                   </a>
-                  <div className="text-xs text-muted mt-1 space-y-0.5">
+                  <div className="text-xs text-[#A8A49B] mt-1.5 space-y-0.5">
                     <div>+91 9313220796 · +91 9624865617</div>
                     <div>{siteConfig.workingHours}</div>
                   </div>
@@ -241,7 +252,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   href="/contact"
                   onClick={() => setSidebarOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 bg-ink text-ivory py-3.5 rounded-pill font-semibold text-sm hover:bg-neutral-800 transition-colors shadow-sm"
+                  className="w-full flex items-center justify-center gap-2 bg-ivory text-black py-3.5 rounded-pill font-semibold text-sm hover:bg-white transition-all shadow-md"
                 >
                   <span>Start a project</span>
                   <ArrowUpRight className="w-4 h-4" />
