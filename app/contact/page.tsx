@@ -48,15 +48,6 @@ export default function ContactPage() {
     const res = await submitContactAction(null, formData);
     setIsSubmitting(false);
     setResult(res);
-
-    if (res.success) {
-      // Directly open email to contact@anvayaautomation.com
-      const subject = encodeURIComponent(`Project Inquiry: ${name} (${company || 'New Client'})`);
-      const body = encodeURIComponent(
-        `Dear Anvaya Automation Team,\n\nI would like to discuss a project.\n\nName: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\nInterested Services: ${services}\n\nProject Details:\n${message}\n\nBest regards,\n${name}`
-      );
-      window.location.href = `mailto:contact@anvayaautomation.com?subject=${subject}&body=${body}`;
-    }
   };
 
   return (
