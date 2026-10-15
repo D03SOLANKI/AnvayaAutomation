@@ -1,0 +1,32 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Concept 5: The Continuous Möbius Ribbon (Unbroken Automated Loop) -->
+  <defs>
+    <linearGradient id="c5-grad-dark" x1="60" y1="40" x2="180" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#161616" />
+      <stop offset="100%" stop-color="#3A3834" />
+    </linearGradient>
+    <linearGradient id="c5-gold" x1="80" y1="120" x2="160" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2D4BA" />
+      <stop offset="100%" stop-color="#A69476" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left ascending ribbon loop -->
+  <path 
+    d="M120 36 C135 36, 185 130, 185 160 C185 185, 155 198, 120 168 C85 138, 55 185, 55 160 C55 130, 105 36, 120 36 Z" 
+    stroke="url(#c5-grad-dark)" 
+    stroke-width="14" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+  />
+
+  <!-- Intersecting Golden Bridge (The Cause-Effect Synapse) -->
+  <path 
+    d="M84 138 Q120 120 156 138" 
+    stroke="url(#c5-gold)" 
+    stroke-width="10" 
+    stroke-linecap="round" 
+  />
+
+  <circle cx="120" cy="129" r="5" fill="#161616" />
+</svg>

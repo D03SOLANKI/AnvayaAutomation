@@ -1,0 +1,33 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Concept 4: The Double-A Monogram Ligature (Anvaya + Automation Interlock) -->
+  <defs>
+    <linearGradient id="c4-gold" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E5D8C0" />
+      <stop offset="50%" stop-color="#C9B99A" />
+      <stop offset="100%" stop-color="#9E8B6E" />
+    </linearGradient>
+  </defs>
+
+  <!-- Primary Outer Apex (Anvaya) -->
+  <path 
+    d="M120 32 L40 196 H74 L120 102 L166 196 H200 L120 32 Z" 
+    fill="#161616" 
+  />
+
+  <!-- Interlocking Secondary Apex (Automation) in Champagne Gold -->
+  <path 
+    d="M120 86 L84 162 H110 L120 140 L130 162 H156 L120 86 Z" 
+    fill="url(#c4-gold)" 
+  />
+
+  <!-- Floating Horizontal Horizon Crossbar -->
+  <line 
+    x1="68" 
+    y1="140" 
+    x2="172" 
+    y2="140" 
+    stroke="#161616" 
+    stroke-width="5" 
+    stroke-linecap="round"
+  />
+</svg>

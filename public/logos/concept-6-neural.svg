@@ -1,0 +1,33 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Concept 6: The Precision Chevron Core (Modern Minimalist Swiss Architecture) -->
+  <defs>
+    <linearGradient id="c6-gold" x1="100" y1="50" x2="140" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8DCB8" />
+      <stop offset="100%" stop-color="#AF9C7B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Precision Chevron -->
+  <path 
+    d="M120 38 L48 182 H76 L120 92 L164 182 H192 L120 38 Z" 
+    fill="#161616" 
+  />
+
+  <!-- Floating Intelligent Core (The Pearl Sphere Anchor) -->
+  <circle 
+    cx="120" 
+    cy="126" 
+    r="14" 
+    fill="url(#c6-gold)" 
+  />
+
+  <!-- Subtle Horizon Ground Wire -->
+  <rect 
+    x="90" 
+    y="156" 
+    width="60" 
+    height="4" 
+    rx="2" 
+    fill="#C9B99A" 
+  />
+</svg>
