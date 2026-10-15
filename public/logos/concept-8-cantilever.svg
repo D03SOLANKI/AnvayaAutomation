@@ -1,0 +1,26 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldH8" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5D9C5" />
+      <stop offset="60%" stop-color="#C9B99A" />
+      <stop offset="100%" stop-color="#8C7A5D" />
+    </linearGradient>
+    <linearGradient id="obsidianH8" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2B29" />
+      <stop offset="100%" stop-color="#121110" />
+    </linearGradient>
+  </defs>
+
+  <!-- Stratified Level 1 (Apex Peak) -->
+  <polygon points="50,15 42,27 58,27" fill="url(#goldH8)" />
+
+  <!-- Stratified Level 2 -->
+  <polygon points="40,32 32,44 68,44 60,32" fill="url(#obsidianH8)" />
+
+  <!-- Stratified Level 3 (Cantilever Gold Crossbar) -->
+  <path d="M 28 49 L 72 49 L 66 58 L 34 58 Z" fill="url(#goldH8)" />
+
+  <!-- Stratified Level 4 (Base Twin Pillars) -->
+  <polygon points="26,63 18,77 34,77 37,63" fill="url(#obsidianH8)" />
+  <polygon points="63,63 66,77 82,77 74,63" fill="url(#obsidianH8)" />
+</svg>

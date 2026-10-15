@@ -1,0 +1,31 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="foldLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A3835" />
+      <stop offset="100%" stop-color="#141312" />
+    </linearGradient>
+    <linearGradient id="foldRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22201F" />
+      <stop offset="100%" stop-color="#0A0908" />
+    </linearGradient>
+    <linearGradient id="goldWave9" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#8C7A5D" />
+      <stop offset="35%" stop-color="#EBE3D5" />
+      <stop offset="65%" stop-color="#C9B99A" />
+      <stop offset="100%" stop-color="#7A684C" />
+    </linearGradient>
+    <filter id="waveShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Left Outer Ribbon Pylon -->
+  <path d="M 48 16 L 24 78 L 36 78 L 52 32 Z" fill="url(#foldLeft)" />
+
+  <!-- Right Outer Ribbon Pylon with Folded Return -->
+  <path d="M 52 16 L 52 32 L 64 78 L 76 78 Z" fill="url(#foldRight)" />
+
+  <!-- S-Curve Fluid Ribbon Crossbar -->
+  <path d="M 20 62 C 30 52, 40 70, 52 56 C 62 45, 70 60, 80 50 C 78 56, 68 64, 52 64 C 38 64, 28 72, 20 62 Z" 
+        fill="url(#goldWave9)" filter="url(#waveShadow)" />
+</svg>
