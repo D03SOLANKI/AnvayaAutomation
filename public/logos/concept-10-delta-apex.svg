@@ -1,0 +1,31 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="deltaObsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2B29" />
+      <stop offset="100%" stop-color="#0E0D0C" />
+    </linearGradient>
+    <linearGradient id="deltaGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8DCB8" />
+      <stop offset="50%" stop-color="#C9B99A" />
+      <stop offset="100%" stop-color="#8C7A5D" />
+    </linearGradient>
+    <filter id="deltaShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <!-- Left Swept Wing -->
+  <path d="M 50 14 L 22 82 L 34 82 L 50 42 Z" fill="url(#deltaObsidian)" filter="url(#deltaShadow)" />
+
+  <!-- Right Swept Wing -->
+  <path d="M 50 14 L 50 42 L 66 82 L 78 82 Z" fill="url(#deltaObsidian)" filter="url(#deltaShadow)" />
+
+  <!-- Center Suspended Supersonic Needle in Champagne Gold -->
+  <polygon points="50,30 55,62 50,68 45,62" fill="url(#deltaGold)" />
+
+  <!-- Horizontal Aerodynamic Winglet Crossbar -->
+  <path d="M 28 60 L 72 60 L 68 64 L 32 64 Z" fill="url(#deltaGold)" />
+  
+  <!-- Optical Core Node -->
+  <circle cx="50" cy="62" r="2.5" fill="#FAF8F5" />
+</svg>

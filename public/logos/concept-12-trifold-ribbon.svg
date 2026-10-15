@@ -1,0 +1,33 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="facetTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A4744" />
+      <stop offset="100%" stop-color="#1E1C1A" />
+    </linearGradient>
+    <linearGradient id="facetGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2E9DB" />
+      <stop offset="50%" stop-color="#C9B99A" />
+      <stop offset="100%" stop-color="#847154" />
+    </linearGradient>
+    <linearGradient id="facetUnder" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161514" />
+      <stop offset="100%" stop-color="#050505" />
+    </linearGradient>
+    <filter id="trifoldShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.22" />
+    </filter>
+  </defs>
+
+  <!-- Facet 1: Ascending Left Wing -->
+  <polygon points="50,14 38,52 24,78 36,78 46,52" fill="url(#facetTop)" filter="url(#trifoldShadow)" />
+
+  <!-- Facet 2: Descending Right Fold -->
+  <polygon points="50,14 46,52 62,52 62,14" fill="url(#facetUnder)" />
+  <polygon points="62,14 62,52 74,78 62,78 54,58" fill="url(#facetTop)" filter="url(#trifoldShadow)" />
+
+  <!-- Facet 3: Golden Interior Fluid Loop (Crossbar Ribbon) -->
+  <path d="M 32 60 C 42 46, 56 68, 68 56 C 64 68, 48 72, 32 60 Z" fill="url(#facetGold)" filter="url(#trifoldShadow)" />
+
+  <!-- Apex Bevel Accent -->
+  <polygon points="50,14 53,19 47,19" fill="#E8DCB8" />
+</svg>
