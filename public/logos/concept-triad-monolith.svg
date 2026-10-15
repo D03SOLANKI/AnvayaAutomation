@@ -1,0 +1,29 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="triadGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE6D6" />
+      <stop offset="50%" stop-color="#C9B99A" />
+      <stop offset="100%" stop-color="#7B694F" />
+    </linearGradient>
+    <linearGradient id="triadDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B2928" />
+      <stop offset="100%" stop-color="#121110" />
+    </linearGradient>
+    <filter id="triadShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <!-- Pylon 1: Top Ascending -->
+  <polygon points="60,18 70,48 50,48" fill="url(#triadGold)" filter="url(#triadShadow)" />
+
+  <!-- Pylon 2: Bottom-Right -->
+  <polygon points="98,82 72,66 82,50" fill="url(#triadDark)" filter="url(#triadShadow)" />
+
+  <!-- Pylon 3: Bottom-Left -->
+  <polygon points="22,82 38,50 48,66" fill="url(#triadDark)" filter="url(#triadShadow)" />
+
+  <!-- Central Nexus Connector Ring -->
+  <circle cx="60" cy="56" r="8" fill="none" stroke="url(#triadGold)" stroke-width="2.5" />
+  <circle cx="60" cy="56" r="3.5" fill="#FAF8F5" />
+</svg>

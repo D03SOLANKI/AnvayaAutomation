@@ -1,0 +1,35 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="orbitStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE6D6" />
+      <stop offset="50%" stop-color="#C9B99A" />
+      <stop offset="100%" stop-color="#847154" />
+    </linearGradient>
+    <radialGradient id="pearlSphere" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="40%" stop-color="#FAF8F5" />
+      <stop offset="80%" stop-color="#E2DCD2" />
+      <stop offset="100%" stop-color="#C5BEB2" />
+    </radialGradient>
+    <filter id="singularityGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  <!-- Outer Hairline Celestial Ring -->
+  <circle cx="60" cy="60" r="46" stroke="url(#orbitStroke)" stroke-width="1.5" stroke-dasharray="4 2" opacity="0.6" />
+
+  <!-- Primary Tilted Elliptical Orbit -->
+  <ellipse cx="60" cy="60" rx="42" ry="20" stroke="url(#orbitStroke)" stroke-width="2.5" transform="rotate(-30 60 60)" />
+
+  <!-- Secondary Counter-Orbit -->
+  <ellipse cx="60" cy="60" rx="42" ry="20" stroke="#161616" stroke-width="1.75" transform="rotate(30 60 60)" opacity="0.8" />
+
+  <!-- Satellite Coordinate Nodes -->
+  <circle cx="26" cy="40" r="2.5" fill="#C9B99A" />
+  <circle cx="94" cy="80" r="2.5" fill="#C9B99A" />
+
+  <!-- Central Luminous Pearl Sphere -->
+  <circle cx="60" cy="60" r="16" fill="url(#pearlSphere)" filter="url(#singularityGlow)" />
+  <circle cx="56" cy="56" r="3.5" fill="#FFFFFF" opacity="0.8" />
+</svg>

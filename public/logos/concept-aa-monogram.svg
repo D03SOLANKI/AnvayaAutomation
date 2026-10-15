@@ -1,0 +1,27 @@
+<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="aaGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE6D6" />
+      <stop offset="50%" stop-color="#C9B99A" />
+      <stop offset="100%" stop-color="#847154" />
+    </linearGradient>
+    <linearGradient id="aaObsidian" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2C2A29" />
+      <stop offset="100%" stop-color="#121110" />
+    </linearGradient>
+    <filter id="aaShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <!-- Left 'A' (Anvaya) in Obsidian Noir -->
+  <path d="M 44 20 L 22 96 L 36 96 L 44 68 L 52 68 L 56 54 L 44 54 L 44 20 Z" fill="url(#aaObsidian)" filter="url(#aaShadow)" />
+  <path d="M 44 20 L 64 96 L 50 96 L 44 74 L 44 20 Z" fill="url(#aaObsidian)" />
+
+  <!-- Right 'A' (Automation) in Brushed Champagne Gold - Interlocking through crossbar -->
+  <path d="M 76 20 L 56 96 L 70 96 L 76 74 L 76 20 Z" fill="url(#aaGold)" filter="url(#aaShadow)" />
+  <path d="M 76 20 L 98 96 L 84 96 L 76 68 L 68 68 L 64 54 L 76 54 L 76 20 Z" fill="url(#aaGold)" />
+
+  <!-- Central Nexus Connector -->
+  <circle cx="60" cy="61" r="3.5" fill="#FAF8F5" />
+</svg>
