@@ -1,0 +1,37 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Concept 1: The Synthesis Monogram (Architectural 'A' with Continuous Automation Flow) -->
+  <defs>
+    <linearGradient id="anvaya-gold" x1="40" y1="40" x2="160" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D9CBB0" />
+      <stop offset="100%" stop-color="#B39F7D" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Architectural Pylon -->
+  <path 
+    d="M93.5 34L32 166H62L100 82L106.5 96.5L120.5 66.5L106.5 34H93.5Z" 
+    fill="#161616" 
+  />
+
+  <!-- Right Architectural Pylon -->
+  <path 
+    d="M106.5 34L168 166H138L117 119H75L62.5 146H126L135 166H42" 
+    fill="none" 
+  />
+
+  <!-- Clean, bold geometric execution -->
+  <!-- Main Left Leg -->
+  <polygon points="100,32 36,168 66,168 100,92 134,168 164,168" fill="#161616" />
+  
+  <!-- Continuous Synthesis Bridge (Cause & Effect Connection) -->
+  <path 
+    d="M62 136 C80 136, 85 112, 100 112 C115 112, 120 136, 138 136" 
+    stroke="url(#anvaya-gold)" 
+    stroke-width="12" 
+    stroke-linecap="round" 
+    fill="none" 
+  />
+  
+  <!-- Focal Node -->
+  <circle cx="100" cy="112" r="5" fill="#161616" />
+</svg>

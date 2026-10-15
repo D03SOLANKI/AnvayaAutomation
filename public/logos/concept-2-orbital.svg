@@ -1,0 +1,51 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Concept 2: The Orbital Nexus (Directly matching the Pearl Sphere & Hairline Rings motif) -->
+  <defs>
+    <linearGradient id="c2-gold" x1="40" y1="40" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2D4BA" />
+      <stop offset="60%" stop-color="#C9B99A" />
+      <stop offset="100%" stop-color="#8C7A5D" />
+    </linearGradient>
+  </defs>
+
+  <!-- Orbital Hairline Ring (Back Segment) -->
+  <ellipse 
+    cx="120" 
+    cy="132" 
+    rx="76" 
+    ry="32" 
+    stroke="#C9B99A" 
+    stroke-width="3" 
+    stroke-dasharray="160 300"
+    stroke-dashoffset="140"
+    opacity="0.85"
+  />
+
+  <!-- Architectural 'A' Chevron Apex -->
+  <path 
+    d="M120 40 L50 196 H84 L120 108 L156 196 H190 L120 40 Z" 
+    fill="#161616" 
+  />
+
+  <!-- Floating Pearl Sphere Node (Intelligence Core) -->
+  <circle 
+    cx="120" 
+    cy="132" 
+    r="11" 
+    fill="url(#c2-gold)" 
+    stroke="#FAF8F5" 
+    stroke-width="3"
+  />
+
+  <!-- Orbital Hairline Ring (Front Segment) -->
+  <ellipse 
+    cx="120" 
+    cy="132" 
+    rx="76" 
+    ry="32" 
+    stroke="#C9B99A" 
+    stroke-width="3" 
+    stroke-dasharray="210 280"
+    stroke-dashoffset="-30"
+  />
+</svg>
