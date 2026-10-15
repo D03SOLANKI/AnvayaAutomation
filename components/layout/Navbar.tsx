@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
@@ -71,13 +72,25 @@ export const Navbar: React.FC = () => {
       >
         <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12">
           <div className="flex items-center justify-between">
-            {/* Logo */}
+            {/* Logo with 3D Sculptural Emblem */}
             <div className="pointer-events-auto flex-1 flex justify-start">
               <Link
                 href="/"
-                className="font-bold text-[24px] sm:text-[26px] lg:text-[28px] tracking-[-0.03em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center"
+                className="group flex items-center gap-3 select-none whitespace-nowrap"
               >
-                Anvaya Automation
+                <div className="relative w-8 h-8 sm:w-9 sm:h-9 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                  <Image
+                    src="/logos/anvaya-emblem-gold-obsidian.png"
+                    alt="Anvaya Automation Emblem"
+                    width={72}
+                    height={72}
+                    className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(201,185,154,0.3)]"
+                    priority
+                  />
+                </div>
+                <span className="font-bold text-[22px] sm:text-[24px] lg:text-[26px] tracking-[-0.03em] leading-none text-ink group-hover:opacity-85 transition-opacity">
+                  Anvaya Automation
+                </span>
               </Link>
             </div>
 
@@ -173,9 +186,20 @@ export const Navbar: React.FC = () => {
             >
               {/* Header */}
               <div className="flex items-center justify-between pb-6 border-b border-border/80">
-                <span className="font-bold text-[24px] sm:text-[26px] tracking-[-0.03em] leading-tight text-ink">
-                  {siteConfig.name}
-                </span>
+                <div className="flex items-center gap-2.5">
+                  <div className="relative w-7 h-7 shrink-0">
+                    <Image
+                      src="/logos/anvaya-emblem-gold-obsidian.png"
+                      alt="Anvaya Logo"
+                      width={56}
+                      height={56}
+                      className="w-full h-full object-contain filter drop-shadow-[0_2px_6px_rgba(201,185,154,0.3)]"
+                    />
+                  </div>
+                  <span className="font-bold text-[22px] sm:text-[24px] tracking-[-0.03em] leading-tight text-ink">
+                    {siteConfig.name}
+                  </span>
+                </div>
                 <button
                   onClick={() => setSidebarOpen(false)}
                   className="p-2.5 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-ink/40 transition-all shadow-xs flex-shrink-0"

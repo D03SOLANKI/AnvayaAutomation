@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { siteConfig } from '@/data/siteData';
 import { ArrowRight, Phone, Mail, MessageSquare } from 'lucide-react';
 
@@ -25,6 +26,21 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-white/10 items-start">
           {/* Left Column (5 cols): Heading & Direct Inquiry */}
           <div className="lg:col-span-5 space-y-6">
+            <Link href="/" className="inline-flex items-center gap-3.5 group select-none">
+              <div className="relative w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                <Image
+                  src="/logos/anvaya-emblem-gold-obsidian.png"
+                  alt="Anvaya Automation Logo"
+                  width={72}
+                  height={72}
+                  className="w-full h-full object-contain filter drop-shadow-[0_2px_12px_rgba(201,185,154,0.35)]"
+                />
+              </div>
+              <span className="font-bold text-xl sm:text-2xl tracking-[-0.03em] text-ivory group-hover:text-white transition-colors">
+                Anvaya Automation
+              </span>
+            </Link>
+
             <h3 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.04] max-w-md">
               Let&apos;s build what&apos;s next.
             </h3>
