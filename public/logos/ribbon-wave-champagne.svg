@@ -1,0 +1,63 @@
+<svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Anvaya Folded-Ribbon Wave 'A' (Obsidian & Champagne Gold Luxury Colorway) -->
+  <defs>
+    <!-- Dark Obsidian Gradient for Outer Frame -->
+    <linearGradient id="obsidian-dark" x1="50" y1="40" x2="200" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D2B28" />
+      <stop offset="50%" stop-color="#181716" />
+      <stop offset="100%" stop-color="#0E0D0C" />
+    </linearGradient>
+
+    <!-- Deep Shadow Accent -->
+    <linearGradient id="obsidian-deep" x1="40" y1="140" x2="100" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E0D0C" />
+      <stop offset="100%" stop-color="#1D1B1A" />
+    </linearGradient>
+
+    <!-- Champagne Gold Gradient for Fluid Wave Ribbon -->
+    <linearGradient id="champagne-ribbon" x1="70" y1="110" x2="200" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEDFC6" />
+      <stop offset="35%" stop-color="#D8C5A4" />
+      <stop offset="70%" stop-color="#BCA886" />
+      <stop offset="100%" stop-color="#937F5E" />
+    </linearGradient>
+
+    <!-- Ambient Shadow Under Fold -->
+    <filter id="fold-shadow" x="50" y="80" width="160" height="120" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="2" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- 1. Left Lower Foot (Deep Obsidian Shadow Block) -->
+  <path 
+    d="M52 192 L84 126 C82 134, 82 144, 87 152 L68 192 Z" 
+    fill="url(#obsidian-deep)" 
+  />
+
+  <!-- 2. Main Ascending Left Pylon to Apex -->
+  <path 
+    d="M74 142 L116 58 C122 46, 136 46, 142 58 L196 166 C202 178, 208 190, 214 192 C196 192, 172 178, 162 158 L130 92 C128 88, 124 88, 122 92 L94 148 C88 160, 80 178, 62 192 H52 L74 142 Z" 
+    fill="url(#obsidian-dark)" 
+  />
+
+  <!-- 3. Right Descending Flange with Subtle Highlight Bevel -->
+  <path 
+    d="M136 50 C144 48, 150 54, 154 62 L208 170 C214 182, 216 188, 212 192 C206 192, 198 186, 192 174 L142 74 C140 70, 136 68, 132 70 L136 50 Z" 
+    fill="#3D3A36" 
+    opacity="0.6"
+  />
+
+  <!-- 4. The Fluid Sweeping Wave Ribbon in Champagne Gold -->
+  <path 
+    filter="url(#fold-shadow)"
+    d="M74 142 C92 118, 122 114, 138 136 C152 156, 178 182, 212 190 C182 192, 154 172, 142 156 C128 138, 108 138, 92 152 L74 142 Z" 
+    fill="url(#champagne-ribbon)" 
+  />
+
+  <!-- 5. Secondary Fluid Crest Highlight -->
+  <path 
+    d="M76 142 C96 122, 120 120, 136 138 C148 154, 172 176, 204 186 C176 184, 150 166, 138 152 C124 134, 104 134, 90 148 L76 142 Z" 
+    fill="#FFF5E4" 
+    opacity="0.4"
+  />
+</svg>
