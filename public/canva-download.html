@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anvaya Automation — Canva Editable Logo Package</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+      background: #F4F2EE;
+      color: #161616;
+      padding: 40px 20px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .badge {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: #8C7A5D;
+      background: rgba(201, 185, 154, 0.25);
+      border: 1px solid rgba(201, 185, 154, 0.4);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+    p.sub {
+      color: #6F6B63;
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* MAIN HERO CARD */
+    .hero-card {
+      background: #FBFAF8;
+      border: 2px solid #C9B99A;
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 16px 48px rgba(201, 185, 154, 0.18);
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .hero-preview {
+      background: #FAF8F5;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 20px;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+    }
+    .hero-preview img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 28px rgba(0,0,0,0.12));
+    }
+    .hero-details h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero-details p {
+      font-size: 14px;
+      color: #6F6B63;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .palette-swatches {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #FFFFFF;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      border: 1px solid #E4E1DA;
+    }
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      background: #161616;
+      color: #FAF8F5;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .btn-primary:hover {
+      background: #000;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid #E4E1DA;
+      background: #FFFFFF;
+      color: #161616;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      border-color: #C9B99A;
+      background: #FAF8F5;
+    }
+
+    /* GRID OF ASSETS */
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+    .asset-card {
+      background: #FFFFFF;
+      border: 1px solid #E4E1DA;
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+    }
+    .asset-card:hover {
+      border-color: #C9B99A;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(201,185,154,0.15);
+    }
+    .asset-icon-box {
+      height: 160px;
+      background: #FAF8F5;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .asset-icon-box img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .asset-meta {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #8C7A5D;
+      margin-bottom: 4px;
+    }
+    .asset-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .asset-desc {
+      font-size: 13px;
+      color: #6F6B63;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* STEP BY STEP GUIDE */
+    .guide-box {
+      background: #141414;
+      color: #FAF8F5;
+      border-radius: 24px;
+      padding: 36px;
+      margin-bottom: 40px;
+    }
+    .guide-box h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #FAF8F5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .guide-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .step-item {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #C9B99A;
+      color: #161616;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-text h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+    .step-text p {
+      font-size: 12.5px;
+      color: #A8A49B;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .hero-card { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Brand Asset Kit · Canva Ready</div>
+      <h1>Anvaya Automation — Canva Editable Package</h1>
+      <p class="sub">Your selected Obsidian Noir &amp; Brushed Champagne Gold logo, formatted specifically for Canva editing, high-res printing, and digital templates.</p>
+    </header>
+
+    <!-- HERO DOWNLOAD BOX -->
+    <div class="hero-card">
+      <div class="hero-preview">
+        <img src="/logos/canva/anvaya-3d-emblem-2048x2048.png" alt="Anvaya Logo 3D">
+      </div>
+      <div class="hero-details">
+        <span class="badge" style="margin-bottom: 8px;">Palette 01 · Selected Winner</span>
+        <h2>Obsidian &amp; Brushed Champagne Gold</h2>
+        <p>
+          Engineered for Canva with fully editable vector shapes. When you upload this SVG to Canva, the native color picker tiles appear automatically, allowing you to change colors, rescale with zero pixelation, or use the high-definition 3D transparent PNGs.
+        </p>
+
+        <div class="palette-swatches">
+          <div class="swatch">
+            <span class="color-dot" style="background: #161616;"></span>
+            <span>Obsidian #161616</span>
+          </div>
+          <div class="swatch">
+            <span class="color-dot" style="background: #C9B99A;"></span>
+            <span>Gold #C9B99A</span>
+          </div>
+          <div class="swatch">
+            <span class="color-dot" style="background: #FAF8F5; border: 1px solid #CCC;"></span>
+            <span>Ivory #FAF8F5</span>
+          </div>
+        </div>
+
+        <a href="/downloads/anvaya-canva-editable-logo-package.zip" download class="btn-primary" style="width: 100%;">
+          <span>⬇ Download Complete Canva Package (.ZIP)</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- HOW TO USE IN CANVA -->
+    <div class="guide-box">
+      <h3><span>🎨</span> How to Edit This Logo in Canva (3 Simple Steps)</h3>
+      <div class="guide-steps">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>Download &amp; Upload</h4>
+            <p>Download <code>anvaya-gold-obsidian-canva-swatches.svg</code> below. In Canva, go to <strong>Uploads &rarr; Upload files</strong>.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>Place on Canvas</h4>
+            <p>Drag the SVG onto your design. It scales to any size with razor-sharp vector clarity (never blurs or pixelates).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>Click &amp; Change Colors</h4>
+            <p>Click the logo. Canva will show the color boxes in the top toolbar! Click any box to swap the gold or black to any color you like.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INDIVIDUAL ASSETS GRID -->
+    <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: baseline;">
+      <h3 style="font-size: 22px; font-weight: 700;">Individual Asset Downloads</h3>
+      <span style="font-size: 13px; color: #8C7A5D;">Click any file to download instantly</span>
+    </div>
+
+    <div class="assets-grid">
+      <!-- File 1: Canva SVG with Swatches -->
+      <div class="asset-card">
+        <div>
+          <div class="asset-icon-box">
+            <img src="/logos/canva/anvaya-gold-obsidian-canva-swatches.svg" alt="Canva SVG">
+          </div>
+          <div class="asset-meta">Vector SVG · Direct Color Picker</div>
+          <h4 class="asset-title">Canva Editable Vector (Swatches)</h4>
+          <p class="asset-desc">Formatted so Canva natively recognizes each color layer. Unlocks Canva's color toolbar tiles.</p>
+        </div>
+        <a href="/logos/canva/anvaya-gold-obsidian-canva-swatches.svg" download="anvaya-gold-obsidian-canva-swatches.svg" class="btn-secondary" style="justify-content: center;">
+          ⬇ Download .SVG
+        </a>
+      </div>
+
+      <!-- File 2: Canva Gradient SVG -->
+      <div class="asset-card">
+        <div>
+          <div class="asset-icon-box">
+            <img src="/logos/canva/anvaya-gold-obsidian-editable.svg" alt="Gradient SVG">
+          </div>
+          <div class="asset-meta">Vector SVG · Metallic Gradient</div>
+          <h4 class="asset-title">Smooth Metallic Gradient Vector</h4>
+          <p class="asset-desc">Full linear-gradient vector with metallic champagne gold sheen and obsidian depth.</p>
+        </div>
+        <a href="/logos/canva/anvaya-gold-obsidian-editable.svg" download="anvaya-gold-obsidian-editable.svg" class="btn-secondary" style="justify-content: center;">
+          ⬇ Download .SVG
+        </a>
+      </div>
+
+      <!-- File 3: 2048px HD Transparent PNG -->
+      <div class="asset-card">
+        <div>
+          <div class="asset-icon-box">
+            <img src="/logos/canva/anvaya-3d-emblem-2048x2048.png" alt="2048x2048 PNG">
+          </div>
+          <div class="asset-meta">Transparent PNG · 2048 x 2048 px</div>
+          <h4 class="asset-title">Photorealistic 3D Emblem (HD)</h4>
+          <p class="asset-desc">Isolated 3D sculpture on transparent background. Drag &amp; drop onto any Canva presentation or post.</p>
+        </div>
+        <a href="/logos/canva/anvaya-3d-emblem-2048x2048.png" download="anvaya-3d-emblem-2048x2048.png" class="btn-secondary" style="justify-content: center;">
+          ⬇ Download .PNG (2K)
+        </a>
+      </div>
+
+      <!-- File 4: 4K Ultra-HD Transparent PNG -->
+      <div class="asset-card">
+        <div>
+          <div class="asset-icon-box">
+            <img src="/logos/canva/anvaya-3d-emblem-4096x4096-4k.png" alt="4K Ultra-HD PNG">
+          </div>
+          <div class="asset-meta">Transparent PNG · 4096 x 4096 px</div>
+          <h4 class="asset-title">Photorealistic 3D Emblem (4K Ultra-HD)</h4>
+          <p class="asset-desc">Master 4K resolution transparent PNG. Perfect for large-format printing, pitch books, and signage.</p>
+        </div>
+        <a href="/logos/canva/anvaya-3d-emblem-4096x4096-4k.png" download="anvaya-3d-emblem-4096x4096-4k.png" class="btn-secondary" style="justify-content: center;">
+          ⬇ Download .PNG (4K)
+        </a>
+      </div>
+
+      <!-- File 5: Horizontal Brand Lockup -->
+      <div class="asset-card">
+        <div>
+          <div class="asset-icon-box">
+            <img src="/logos/canva/anvaya-horizontal-brand-lockup.png" alt="Horizontal Lockup">
+          </div>
+          <div class="asset-meta">Transparent PNG · 3200 x 800 px</div>
+          <h4 class="asset-title">Horizontal Brand Lockup</h4>
+          <p class="asset-desc">Full emblem + typography lockup for Canva pitch deck headers, web banners, and document headers.</p>
+        </div>
+        <a href="/logos/canva/anvaya-horizontal-brand-lockup.png" download="anvaya-horizontal-brand-lockup.png" class="btn-secondary" style="justify-content: center;">
+          ⬇ Download .PNG
+        </a>
+      </div>
+
+      <!-- File 6: Isolated Gold Ribbon Layer -->
+      <div class="asset-card">
+        <div>
+          <div class="asset-icon-box">
+            <img src="/logos/canva/anvaya-layer-ribbon-gold.png" alt="Gold Ribbon Only">
+          </div>
+          <div class="asset-meta">Canva Layer · Ribbon Only</div>
+          <h4 class="asset-title">Isolated Gold Ribbon Layer</h4>
+          <p class="asset-desc">The fluid champagne gold ribbon wave isolated as its own transparent layer for animation or custom layouts.</p>
+        </div>
+        <a href="/logos/canva/anvaya-layer-ribbon-gold.png" download="anvaya-layer-ribbon-gold.png" class="btn-secondary" style="justify-content: center;">
+          ⬇ Download .PNG
+        </a>
+      </div>
+    </div>
+
+    <!-- FOOTER LINK -->
+    <div style="text-align: center; border-top: 1px solid #E4E1DA; padding-top: 30px; font-size: 13px; color: #8C7A5D;">
+      Anvaya Automation Brand Identity Suite · Return to <a href="/logo-preview.html" style="color: #161616; font-weight: 600;">Logo Showcase</a> or <a href="/website-demo.html" style="color: #161616; font-weight: 600;">Live Website Demo</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <!-- CANVA EDITABLE MULTI-COLOR VECTOR (Direct color picker compatible) -->
+  <!-- Color 1: Obsidian Noir (#161616) -->
+  <path id="Pylon_Obsidian_Main" fill="#161616" d="M 480 160 L 240 780 L 370 780 L 520 340 Z"/>
+  <path id="Pylon_Obsidian_Right" fill="#242220" d="M 520 160 L 520 340 L 640 780 L 770 780 Z"/>
+  
+  <!-- Color 2: Champagne Gold Ribbon (#C9B99A) -->
+  <path id="Ribbon_Champagne_Gold" fill="#C9B99A" d="M 210 620 C 310 520, 410 700, 520 560 C 620 440, 710 600, 810 490 C 780 570, 680 650, 520 650 C 370 650, 280 730, 210 620 Z"/>
+  
+  <!-- Color 3: Light Champagne Accent (#EFE6D6) -->
+  <path id="Ribbon_Highlight" fill="#EFE6D6" d="M 320 560 C 390 480, 480 600, 560 520 C 640 430, 720 510, 770 480 C 730 540, 650 610, 530 610 C 430 610, 360 630, 320 560 Z"/>
+  
+  <!-- Color 4: Pure Alabaster Core (#FFFFFF) -->
+  <circle id="Core_Aperture" fill="#FFFFFF" cx="520" cy="580" r="16"/>
+</svg>

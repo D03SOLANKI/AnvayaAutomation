@@ -1,0 +1,43 @@
+=============================================================
+ANVAYA AUTOMATION — CANVA EDITABLE BRAND ASSET PACKAGE
+=============================================================
+Palette: Obsidian Noir (#161616) & Brushed Champagne Gold (#C9B99A)
+Created for pair programming / branding suite
+
+CONTENTS OF THIS PACKAGE:
+-------------------------------------------------------------
+1. anvaya-gold-obsidian-canva-swatches.svg
+   -> BEST FOR CANVA: Upload this SVG to Canva to unlock the native
+      color picker tiles! Canva will let you click and change:
+      - Obsidian Noir Pylon color (#161616)
+      - Champagne Gold Ribbon color (#C9B99A)
+      - Alabaster Accent Core (#FFFFFF)
+   -> 100% vector: scales infinitely without losing sharpness.
+
+2. anvaya-gold-obsidian-editable.svg
+   -> Smooth gradient vector version with realistic metallic shading.
+
+3. anvaya-3d-emblem-2048x2048.png
+   -> High-resolution 3D physical metallic sculpture on transparent background.
+   -> Ideal for social media posts, pitch decks, and Canva templates.
+
+4. anvaya-3d-emblem-4096x4096-4k.png
+   -> Ultra-HD 4K transparent render for large-scale printing, banners, & merchandise.
+
+5. anvaya-horizontal-brand-lockup.png
+   -> Full horizontal logo + typography banner for slide deck headers and websites.
+
+6. anvaya-layer-ribbon-gold.png & anvaya-layer-pylon-obsidian.png
+   -> Separate isolated layers so you can animate, layer, or reposition them in Canva.
+
+-------------------------------------------------------------
+HOW TO IMPORT & EDIT IN CANVA:
+-------------------------------------------------------------
+Step 1: Open Canva (canva.com) and create or open your design.
+Step 2: In the left sidebar, click "Uploads" -> "Upload files".
+Step 3: Select 'anvaya-gold-obsidian-canva-swatches.svg' or the 3D PNG files.
+Step 4: Drag the logo onto your canvas.
+Step 5: (For SVG) Click on the logo to see Canva's color tiles appear in the top toolbar.
+        Click any color tile to change it to any color you want!
+
+=============================================================
