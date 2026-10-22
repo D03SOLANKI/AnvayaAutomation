@@ -75,9 +75,14 @@ export const Navbar: React.FC = () => {
             <div className="pointer-events-auto flex-1 flex justify-start">
               <Link
                 href="/"
-                className="font-bold text-[24px] sm:text-[26px] lg:text-[28px] tracking-[-0.03em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center"
+                className="group font-bold text-[22px] sm:text-[24px] lg:text-[26px] tracking-[-0.03em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center gap-2.5 sm:gap-3"
               >
-                Anvaya Automation
+                <img
+                  src="/logos/anvaya-emblem-gold-obsidian.png"
+                  alt="Anvaya Automation Logo"
+                  className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+                <span>Anvaya Automation</span>
               </Link>
             </div>
 
@@ -173,9 +178,18 @@ export const Navbar: React.FC = () => {
             >
               {/* Header */}
               <div className="flex items-center justify-between pb-6 border-b border-border/80">
-                <span className="font-bold text-[24px] sm:text-[26px] tracking-[-0.03em] leading-tight text-ink">
-                  {siteConfig.name}
-                </span>
+                <Link
+                  href="/"
+                  onClick={() => setSidebarOpen(false)}
+                  className="flex items-center gap-2.5 font-bold text-[22px] sm:text-[24px] tracking-[-0.03em] leading-tight text-ink hover:opacity-85 transition-opacity"
+                >
+                  <img
+                    src="/logos/anvaya-emblem-gold-obsidian.png"
+                    alt="Anvaya Automation Logo"
+                    className="w-7 h-7 object-contain"
+                  />
+                  <span>{siteConfig.name}</span>
+                </Link>
                 <button
                   onClick={() => setSidebarOpen(false)}
                   className="p-2.5 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-ink/40 transition-all shadow-xs flex-shrink-0"

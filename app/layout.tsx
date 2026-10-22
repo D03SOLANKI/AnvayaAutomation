@@ -55,6 +55,10 @@ export const metadata: Metadata = {
     title: 'Anvaya Automation — Intelligence, refined.',
     description: siteConfig.description,
   },
+  icons: {
+    icon: '/logos/anvaya-emblem-gold-obsidian.png',
+    apple: '/logos/anvaya-emblem-gold-obsidian.png',
+  },
   robots: {
     index: true,
     follow: true,

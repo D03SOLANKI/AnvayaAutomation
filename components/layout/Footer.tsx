@@ -25,6 +25,16 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-white/10 items-start">
           {/* Left Column (5 cols): Heading & Direct Inquiry */}
           <div className="lg:col-span-5 space-y-6">
+            <Link href="/" className="inline-flex items-center gap-3 group mb-2">
+              <img
+                src="/logos/anvaya-emblem-gold-obsidian.png"
+                alt="Anvaya Automation Logo"
+                className="w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="text-2xl sm:text-3xl font-bold tracking-tight text-ivory">
+                Anvaya Automation
+              </span>
+            </Link>
             <h3 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.04] max-w-md">
               Let&apos;s build what&apos;s next.
             </h3>
@@ -177,8 +187,9 @@ export const Footer: React.FC = () => {
 
         {/* Bottom copyright and legal line */}
         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-[#827D74] font-medium tracking-wide gap-4">
-          <div>
-            © {new Date().getFullYear()} Anvaya Automation. All rights reserved.
+          <div className="flex items-center gap-2.5">
+            <img src="/logos/anvaya-emblem-gold-obsidian.png" alt="Anvaya Logo" className="w-4 h-4 object-contain opacity-75" />
+            <span>© {new Date().getFullYear()} Anvaya Automation. All rights reserved.</span>
           </div>
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
             <Link href="/privacy" className="hover:text-ivory transition-colors">
