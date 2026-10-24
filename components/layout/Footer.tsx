@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
               <img
                 src="/logos/anvaya-emblem-gold-obsidian.png"
                 alt="Anvaya Automation Logo"
-                className="w-9 h-9 sm:w-10 sm:h-10 object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-11 sm:h-12 lg:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
               <span className="text-2xl sm:text-3xl font-bold tracking-tight text-ivory">
                 Anvaya Automation

@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
                 <img
                   src="/logos/anvaya-emblem-gold-obsidian.png"
                   alt="Anvaya Automation Logo"
-                  className="w-8 h-8 sm:w-9 sm:h-9 object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="h-10 sm:h-11 lg:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
                 <span>Anvaya Automation</span>
               </Link>
@@ -186,7 +186,7 @@ export const Navbar: React.FC = () => {
                   <img
                     src="/logos/anvaya-emblem-gold-obsidian.png"
                     alt="Anvaya Automation Logo"
-                    className="w-7 h-7 object-contain"
+                    className="h-8 sm:h-9 w-auto object-contain"
                   />
                   <span>{siteConfig.name}</span>
                 </Link>
