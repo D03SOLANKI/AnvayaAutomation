@@ -51,32 +51,32 @@ export default function HomePage() {
 
   return (
     <div className="relative overflow-hidden w-full">
-      {/* ================= 1. HERO SECTION (EXACT DESIGN MATCH WITH ORBITAL PEARL SPHERE & 4 FLOATING BADGES) ================= */}
+      {/* ================= 1. HERO SECTION (RESPONSIVE GRID WITH BALANCED ORBITAL PEARL SPHERE) ================= */}
       <section
         ref={heroRef}
-        className="relative min-h-[calc(100svh-80px)] w-full flex items-center pt-28 md:pt-36 pb-16 overflow-hidden bg-bg"
+        className="relative min-h-[calc(100svh-4.5rem)] w-full flex items-center pt-24 sm:pt-28 lg:pt-28 xl:pt-32 pb-12 sm:pb-16 overflow-hidden bg-bg"
       >
-        <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 relative z-10 flex-1 flex items-center">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center w-full">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10 flex-1 flex items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center w-full">
             
             {/* LEFT COLUMN: HERO HEADLINE & EDITORIAL CONTENT */}
-            <div className="lg:col-span-5 flex flex-col justify-center text-left">
+            <div className="lg:col-span-6 xl:col-span-5 flex flex-col justify-center text-left">
               <motion.h1
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                className="text-[clamp(2.75rem,5.5vw,5.5rem)] font-extrabold tracking-tight leading-[0.98] text-ink select-none"
+                className="text-[clamp(2.25rem,3.8vw+0.5rem,4.5rem)] font-extrabold tracking-tight leading-[1.02] text-ink select-none"
               >
                 Intelligence,<br />
                 refined for<br />
-                real business<span className="inline-block w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-[#A38F78] ml-1.5 align-baseline" />
+                real business<span className="inline-block w-2 sm:w-2.5 lg:w-3 h-2 sm:h-2.5 lg:h-3 rounded-full bg-[#A38F78] ml-1.5 align-baseline" />
               </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-6 text-base sm:text-lg md:text-xl text-[#5A564F] font-normal max-w-xl leading-relaxed"
+                className="mt-4 sm:mt-5 lg:mt-6 text-sm sm:text-base lg:text-lg text-[#5A564F] font-normal max-w-xl leading-relaxed"
               >
                 We build AI automation, modern web applications, cloud infrastructure and digital growth systems that help businesses work smarter and scale faster.
               </motion.p>
@@ -85,12 +85,12 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-8 sm:mt-10 flex items-center"
+                className="mt-6 sm:mt-8 lg:mt-10 flex items-center"
               >
                 <Magnetic>
                   <Link
                     href="/services"
-                    className="bg-ink text-ivory hover:bg-neutral-800 transition-all rounded-pill px-8 sm:px-9 py-4 font-semibold text-sm sm:text-base inline-flex items-center gap-3 shadow-sm select-none min-h-[48px]"
+                    className="bg-ink text-ivory hover:bg-neutral-800 transition-all rounded-pill px-7 sm:px-9 py-3.5 sm:py-4 font-semibold text-xs sm:text-sm lg:text-base inline-flex items-center gap-2.5 sm:gap-3 shadow-sm select-none min-h-[46px]"
                   >
                     <span>Explore our services</span>
                     <ArrowRight className="w-4 h-4" />
@@ -99,9 +99,9 @@ export default function HomePage() {
               </motion.div>
             </div>
 
-            {/* RIGHT COLUMN: ORBITAL PEARL SPHERE & 4 FLOATING BADGES (MATCHING REFERENCE IMAGE) */}
-            <div className="lg:col-span-7 flex items-center justify-center relative w-full select-none py-4 sm:py-8">
-              <div className="relative w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] md:w-[540px] md:h-[540px] lg:w-[600px] lg:h-[600px] flex items-center justify-center">
+            {/* RIGHT COLUMN: ORBITAL PEARL SPHERE & 4 FLOATING BADGES (PROPORTIONATELY SIZED FOR LAPTOPS) */}
+            <div className="lg:col-span-6 xl:col-span-7 flex items-center justify-center relative w-full select-none py-2 sm:py-6">
+              <div className="relative w-[290px] h-[290px] sm:w-[380px] sm:h-[380px] md:w-[440px] md:h-[440px] lg:w-[450px] lg:h-[450px] xl:w-[530px] xl:h-[530px] 2xl:w-[590px] 2xl:h-[590px] flex items-center justify-center">
                 
                 {/* Ambient Soft Radial Champagne Halo behind sphere */}
                 <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#EBE4D5]/60 via-[#F3EFE6]/40 to-transparent blur-2xl pointer-events-none" />
@@ -113,54 +113,54 @@ export default function HomePage() {
                 <div className="absolute w-[42%] h-[42%] rounded-full border border-[#DDD7CD]/45 pointer-events-none" />
 
                 {/* Satellite Metallic Beads (Placed along orbital paths matching image) */}
-                {/* Bead 1 (Top-right outer orbit): ~22px */}
+                {/* Bead 1 (Top-right outer orbit): ~20px */}
                 <div
-                  className="absolute top-[8%] right-[22%] w-5 h-5 sm:w-6 sm:h-6 rounded-full shadow-[0_6px_14px_rgba(140,120,90,0.25)] pointer-events-none"
+                  className="absolute top-[8%] right-[22%] w-4 h-4 sm:w-5 sm:h-5 rounded-full shadow-[0_6px_14px_rgba(140,120,90,0.25)] pointer-events-none"
                   style={{ background: 'radial-gradient(circle at 35% 25%, #FFF0D6 0%, #C9B99A 50%, #857252 100%)' }}
                 />
-                {/* Bead 2 (Top-left inner orbit): ~11px */}
+                {/* Bead 2 (Top-left inner orbit): ~10px */}
                 <div
-                  className="absolute top-[28%] left-[24%] w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full shadow-sm pointer-events-none"
+                  className="absolute top-[28%] left-[24%] w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shadow-sm pointer-events-none"
                   style={{ background: 'radial-gradient(circle at 35% 25%, #FFF0D6 0%, #C9B99A 50%, #857252 100%)' }}
                 />
-                {/* Bead 3 (Far-left middle orbit): ~13px */}
+                {/* Bead 3 (Far-left middle orbit): ~12px */}
                 <div
-                  className="absolute top-[48%] left-[8%] w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full shadow-sm pointer-events-none"
+                  className="absolute top-[48%] left-[8%] w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full shadow-sm pointer-events-none"
                   style={{ background: 'radial-gradient(circle at 35% 25%, #FFF0D6 0%, #C9B99A 50%, #857252 100%)' }}
                 />
-                {/* Bead 4 (Right-center middle orbit): ~11px */}
+                {/* Bead 4 (Right-center middle orbit): ~10px */}
                 <div
-                  className="absolute top-[54%] right-[16%] w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full shadow-sm pointer-events-none"
+                  className="absolute top-[54%] right-[16%] w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full shadow-sm pointer-events-none"
                   style={{ background: 'radial-gradient(circle at 35% 25%, #FFF0D6 0%, #C9B99A 50%, #857252 100%)' }}
                 />
-                {/* Bead 5 (Bottom-left outer orbit): ~24px */}
+                {/* Bead 5 (Bottom-left outer orbit): ~22px */}
                 <div
-                  className="absolute bottom-[14%] left-[28%] w-5 h-5 sm:w-6 sm:h-6 rounded-full shadow-[0_6px_16px_rgba(140,120,90,0.25)] pointer-events-none"
+                  className="absolute bottom-[14%] left-[28%] w-4 h-4 sm:w-5 sm:h-5 rounded-full shadow-[0_6px_16px_rgba(140,120,90,0.25)] pointer-events-none"
                   style={{ background: 'radial-gradient(circle at 35% 25%, #FFF0D6 0%, #C9B99A 50%, #857252 100%)' }}
                 />
-                {/* Bead 6 (Bottom outer orbit): ~14px */}
+                {/* Bead 6 (Bottom outer orbit): ~12px */}
                 <div
-                  className="absolute bottom-[20%] right-[32%] w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full shadow-sm pointer-events-none"
+                  className="absolute bottom-[20%] right-[32%] w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full shadow-sm pointer-events-none"
                   style={{ background: 'radial-gradient(circle at 35% 25%, #FFF0D6 0%, #C9B99A 50%, #857252 100%)' }}
                 />
 
                 {/* Central High-Fidelity Pearl Sphere */}
                 <motion.div
-                  animate={{ y: [-7, 7, -7] }}
+                  animate={{ y: [-6, 6, -6] }}
                   transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-                  className="relative w-[190px] h-[190px] sm:w-[260px] sm:h-[260px] md:w-[310px] md:h-[310px] lg:w-[350px] lg:h-[350px] rounded-full pointer-events-none"
+                  className="relative w-[160px] h-[160px] sm:w-[220px] sm:h-[220px] md:w-[250px] md:h-[250px] lg:w-[260px] lg:h-[260px] xl:w-[310px] xl:h-[310px] 2xl:w-[350px] 2xl:h-[350px] rounded-full pointer-events-none"
                   style={{
                     background: 'radial-gradient(circle at 38% 30%, #FFFFFF 0%, #FAF8F3 25%, #EDE7DD 55%, #D7CEC2 80%, #BDAFA0 100%)',
                     boxShadow: '0 45px 95px rgba(160, 145, 125, 0.22), 0 16px 36px rgba(0, 0, 0, 0.05)',
                   }}
                 />
 
-                {/* 4 FLOATING GLASSMORPHISM BADGES (EXACT POSITIONS FROM REFERENCE IMAGE) */}
+                {/* 4 FLOATING GLASSMORPHISM BADGES (PRECISE VIEWPORT CONTAINED POSITIONS) */}
                 {/* 1. AI AUTOMATION (Top) */}
                 <motion.div
                   animate={{ y: [-4, 4, -4] }}
                   transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute top-[8%] sm:top-[10%] left-[20%] sm:left-[24%] bg-white/88 backdrop-blur-md px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/80 shadow-[0_6px_20px_rgba(0,0,0,0.05)] text-[10px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[#3A3630] flex items-center gap-2 whitespace-nowrap z-20"
+                  className="absolute top-[8%] sm:top-[10%] left-[20%] sm:left-[24%] bg-white/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/80 shadow-[0_6px_20px_rgba(0,0,0,0.05)] text-[10px] sm:text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#3A3630] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap z-20"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#B3A086] flex-shrink-0" />
                   <span>AI AUTOMATION</span>
@@ -170,7 +170,7 @@ export default function HomePage() {
                 <motion.div
                   animate={{ y: [4, -4, 4] }}
                   transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                  className="absolute top-[38%] sm:top-[40%] right-[-8px] sm:right-[0%] lg:right-[-12px] bg-white/88 backdrop-blur-md px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/80 shadow-[0_6px_20px_rgba(0,0,0,0.05)] text-[10px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[#3A3630] flex items-center gap-2 whitespace-nowrap z-20"
+                  className="absolute top-[38%] sm:top-[40%] right-[0%] sm:right-[1%] lg:right-[0%] xl:right-[-6px] bg-white/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/80 shadow-[0_6px_20px_rgba(0,0,0,0.05)] text-[10px] sm:text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#3A3630] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap z-20"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#B3A086] flex-shrink-0" />
                   <span>WEB APPLICATIONS</span>
@@ -180,7 +180,7 @@ export default function HomePage() {
                 <motion.div
                   animate={{ y: [-5, 5, -5] }}
                   transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                  className="absolute bottom-[24%] sm:bottom-[25%] left-[-4px] sm:left-[4%] lg:left-[2%] bg-white/88 backdrop-blur-md px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/80 shadow-[0_6px_20px_rgba(0,0,0,0.05)] text-[10px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[#3A3630] flex items-center gap-2 whitespace-nowrap z-20"
+                  className="absolute bottom-[24%] sm:bottom-[25%] left-[0%] sm:left-[2%] lg:left-[0%] xl:left-[2%] bg-white/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/80 shadow-[0_6px_20px_rgba(0,0,0,0.05)] text-[10px] sm:text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#3A3630] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap z-20"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#B3A086] flex-shrink-0" />
                   <span>CLOUD INFRASTRUCTURE</span>
@@ -190,7 +190,7 @@ export default function HomePage() {
                 <motion.div
                   animate={{ y: [4, -4, 4] }}
                   transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-                  className="absolute bottom-[14%] sm:bottom-[16%] right-[2%] sm:right-[6%] lg:right-[4%] bg-white/88 backdrop-blur-md px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/80 shadow-[0_6px_20px_rgba(0,0,0,0.05)] text-[10px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-[#3A3630] flex items-center gap-2 whitespace-nowrap z-20"
+                  className="absolute bottom-[14%] sm:bottom-[16%] right-[2%] sm:right-[5%] lg:right-[2%] xl:right-[4%] bg-white/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/80 shadow-[0_6px_20px_rgba(0,0,0,0.05)] text-[10px] sm:text-[11.5px] font-semibold tracking-[0.14em] uppercase text-[#3A3630] flex items-center gap-1.5 sm:gap-2 whitespace-nowrap z-20"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#B3A086] flex-shrink-0" />
                   <span>GROWTH &amp; SEO</span>
@@ -202,20 +202,20 @@ export default function HomePage() {
       </section>
 
       {/* ================= 2. WHAT WE DO (VERTICAL STACK WITH IMAGES) ================= */}
-      <section className="py-24 md:py-32 border-t border-line relative z-20 bg-bg">
-        <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12">
+      <section className="py-20 sm:py-24 lg:py-28 border-t border-line relative z-20 bg-bg">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <FadeUp>
-            <div className="quiet-tag mb-4">What We Do</div>
-            <h2 className="text-[clamp(2.25rem,5.5vw,4.75rem)] font-bold tracking-tight leading-[1.04] max-w-4xl text-ink pb-2">
+            <div className="quiet-tag mb-3">What We Do</div>
+            <h2 className="text-[clamp(1.85rem,3.2vw+0.25rem,3.75rem)] font-bold tracking-tight leading-[1.04] max-w-4xl text-ink pb-2">
               Everything your business needs to scale.
             </h2>
-            <p className="mt-4 text-muted text-base sm:text-lg max-w-3xl leading-relaxed font-light">
+            <p className="mt-3 sm:mt-4 text-muted text-sm sm:text-base lg:text-lg max-w-3xl leading-relaxed font-light">
               Five core disciplines, engineered to eliminate operational drag, automate manual friction, and build compounding digital systems.
             </p>
           </FadeUp>
 
           {/* Vertical Grid of Cards with Thematic Images */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-12 sm:mt-16">
             {servicesData.map((service, idx) => (
               <motion.div
                 key={service.slug}
@@ -232,7 +232,7 @@ export default function HomePage() {
                 >
                   <div>
                     {/* Thematic Image Header Area */}
-                    <div className="h-52 w-full relative overflow-hidden bg-neutral-200">
+                    <div className="h-48 sm:h-52 w-full relative overflow-hidden bg-neutral-200">
                       <img
                         src={service.imageUrl}
                         alt={service.title}
@@ -248,8 +248,8 @@ export default function HomePage() {
                     </div>
 
                     {/* Card Content */}
-                    <div className="p-7">
-                      <h3 className="font-bold text-2xl tracking-tight text-ink block mb-2.5 group-hover:text-neutral-900 transition-colors">
+                    <div className="p-6 sm:p-7">
+                      <h3 className="font-bold text-xl sm:text-2xl tracking-tight text-ink block mb-2.5 group-hover:text-neutral-900 transition-colors">
                         {service.title}
                       </h3>
                       <p className="text-muted text-sm sm:text-base leading-relaxed font-light mb-4">
@@ -271,7 +271,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Card Bottom Link */}
-                  <div className="p-7 pt-4 border-t border-line/60 flex items-center justify-between text-xs sm:text-sm text-ink font-semibold group-hover:text-neutral-900 transition-colors">
+                  <div className="p-6 sm:p-7 pt-4 border-t border-line/60 flex items-center justify-between text-xs sm:text-sm text-ink font-semibold group-hover:text-neutral-900 transition-colors">
                     <span className="tracking-wide">Explore discipline</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </div>
@@ -283,22 +283,22 @@ export default function HomePage() {
       </section>
 
       {/* ================= 3. PHILOSOPHY DARK SECTION (3 SCREENSHOT CARDS) ================= */}
-      <section className="py-24 md:py-32 bg-dark text-ivory relative overflow-hidden">
-        <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+      <section className="py-20 sm:py-24 lg:py-28 bg-dark text-ivory relative overflow-hidden">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
           <FadeUp>
-            <div className="text-[12px] font-semibold tracking-[0.14em] uppercase text-champagne mb-4">
+            <div className="text-[12px] font-semibold tracking-[0.14em] uppercase text-champagne mb-3">
               Philosophy &amp; Architecture
             </div>
-            <h2 className="text-[clamp(2.25rem,5.5vw,4.75rem)] font-bold tracking-tight leading-[1.04] max-w-4xl text-ivory pb-2">
+            <h2 className="text-[clamp(1.85rem,3.2vw+0.25rem,3.75rem)] font-bold tracking-tight leading-[1.04] max-w-4xl text-ivory pb-2">
               We don&apos;t just build software. We build systems that think, run and grow your business.
             </h2>
-            <p className="mt-4 text-[#A8A49B] text-base sm:text-lg max-w-2xl leading-relaxed font-light">
+            <p className="mt-3 sm:mt-4 text-[#A8A49B] text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed font-light">
               Architectural standards that ensure high precision, absolute intellectual property sovereignty, and zero data leakage.
             </p>
           </FadeUp>
 
-          {/* 3 Dark Luxury Cards from Screenshot Reference */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-16 pt-12 border-t border-white/10">
+          {/* 3 Dark Luxury Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-12 sm:mt-16 pt-10 sm:pt-12 border-t border-white/10">
             {guidingPrinciples.map((card, idx) => (
               <motion.div
                 key={card.title}
@@ -306,20 +306,20 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: idx * 0.12 }}
-                className="rounded-[28px] p-8 sm:p-9 bg-white/[0.04] border border-white/10 hover:border-white/20 transition-all duration-300 flex flex-col justify-between"
+                className="rounded-[28px] p-7 sm:p-9 bg-white/[0.04] border border-white/10 hover:border-white/20 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
-                  <div className="text-[12px] font-semibold tracking-[0.16em] uppercase text-[#C9B99A] mb-3">
+                  <div className="text-[11.5px] font-semibold tracking-[0.16em] uppercase text-[#C9B99A] mb-3">
                     {card.eyebrow}
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-4">
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white mb-3 sm:mb-4">
                     {card.title}
                   </h3>
-                  <p className="text-base text-[#A8A49B] font-light leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#A8A49B] font-light leading-relaxed">
                     {card.desc}
                   </p>
                 </div>
-                <div className="pt-8 mt-6 border-t border-white/5 flex items-center gap-2 text-xs text-[#C9B99A] font-medium">
+                <div className="pt-6 sm:pt-8 mt-6 border-t border-white/5 flex items-center gap-2 text-xs text-[#C9B99A] font-medium">
                   <CheckCircle2 className="w-4 h-4 text-champagne" />
                   <span className="tracking-wide uppercase text-[11px]">Architectural Standard</span>
                 </div>
@@ -329,22 +329,22 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= 4. OUR PROCESS (REDESIGNED INTERACTIVE WORKFLOW) ================= */}
-      <section className="py-24 md:py-32 border-t border-line bg-bg">
-        <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12">
+      {/* ================= 4. OUR PROCESS (INTERACTIVE WORKFLOW) ================= */}
+      <section className="py-20 sm:py-24 lg:py-28 border-t border-line bg-bg">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <FadeUp>
-            <div className="quiet-tag mb-4">Our Process</div>
-            <h2 className="text-[clamp(2.25rem,5.5vw,4.75rem)] font-bold tracking-tight text-ink leading-[1.04] pb-2">
+            <div className="quiet-tag mb-3">Our Process</div>
+            <h2 className="text-[clamp(1.85rem,3.2vw+0.25rem,3.75rem)] font-bold tracking-tight text-ink leading-[1.04] pb-2">
               How we work.
             </h2>
-            <p className="mt-4 text-muted text-base sm:text-lg max-w-2xl leading-relaxed font-light">
-              Predictable, calm, and communicative delivery. Click through our four structured execution phases to explore how every engagement operates.
+            <p className="mt-3 sm:mt-4 text-muted text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed font-light">
+              Predictable, calm, and communicative delivery. Explore our four structured execution phases designed for zero friction.
             </p>
           </FadeUp>
 
           {/* Interactive Phase Selector */}
           <FadeUp delay={0.1}>
-            <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="mt-12 sm:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             {/* Left Phase Nav Tabs */}
             <div className="lg:col-span-5 space-y-3">
               {projectApproachStages.map((phase, idx) => {
@@ -353,21 +353,21 @@ export default function HomePage() {
                   <button
                     key={phase.step}
                     onClick={() => setActiveProcessTab(idx)}
-                    className={`w-full text-left p-6 rounded-[24px] border transition-all duration-300 flex items-start gap-5 ${
+                    className={`w-full text-left p-5 sm:p-6 rounded-[22px] sm:rounded-[24px] border transition-all duration-300 flex items-start gap-4 sm:gap-5 min-h-[48px] ${
                       isActive
                         ? 'bg-surface border-ink shadow-md'
                         : 'bg-card border-line hover:border-neutral-400'
                     }`}
                   >
                     <span
-                      className={`text-sm font-bold tracking-widest px-3 py-1 rounded-pill ${
+                      className={`text-xs sm:text-sm font-bold tracking-widest px-3 py-1 rounded-pill ${
                         isActive ? 'bg-ink text-ivory' : 'bg-[#EAE6DD] text-ink'
                       }`}
                     >
                       {phase.step}
                     </span>
                     <div>
-                      <h4 className="text-xl font-bold tracking-tight text-ink">
+                      <h4 className="text-lg sm:text-xl font-bold tracking-tight text-ink">
                         {phase.phase}
                       </h4>
                       <p className="text-xs sm:text-sm text-muted mt-1 font-light">
@@ -388,32 +388,32 @@ export default function HomePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.35 }}
-                  className="quiet-card rounded-[32px] p-8 sm:p-12 border border-line bg-surface shadow-sm relative overflow-hidden"
+                  className="quiet-card rounded-[28px] sm:rounded-[32px] p-6 sm:p-10 lg:p-12 border border-line bg-surface shadow-sm relative overflow-hidden"
                 >
-                  <div className="flex items-center justify-between pb-6 border-b border-line mb-6">
-                    <span className="text-[12px] font-semibold tracking-[0.16em] uppercase text-champagne">
+                  <div className="flex items-center justify-between pb-5 sm:pb-6 border-b border-line mb-5 sm:mb-6">
+                    <span className="text-[11.5px] sm:text-[12px] font-semibold tracking-[0.16em] uppercase text-champagne">
                       Phase {projectApproachStages[activeProcessTab].step}
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-pill bg-[#F0EDE5] text-ink border border-line">
+                    <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 rounded-pill bg-[#F0EDE5] text-ink border border-line">
                       Active Execution Focus
                     </span>
                   </div>
 
-                  <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-ink mb-4">
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink mb-3 sm:mb-4">
                     {projectApproachStages[activeProcessTab].phase}
                   </h3>
-                  <div className="text-sm sm:text-base font-semibold text-[#8C7A5B] mb-6">
+                  <div className="text-sm sm:text-base font-semibold text-[#8C7A5B] mb-5 sm:mb-6">
                     {projectApproachStages[activeProcessTab].subtitle}
                   </div>
 
-                  <p className="text-base sm:text-lg text-muted font-light leading-relaxed mb-8">
+                  <p className="text-sm sm:text-base lg:text-lg text-muted font-light leading-relaxed mb-6 sm:mb-8">
                     {projectApproachStages[activeProcessTab].desc}
                   </p>
 
-                  <div className="p-6 rounded-[20px] bg-[#F4F1EA] border border-line flex items-start gap-4">
-                    <ShieldCheck className="w-6 h-6 text-ink mt-0.5 flex-shrink-0" />
+                  <div className="p-5 sm:p-6 rounded-[20px] bg-[#F4F1EA] border border-line flex items-start gap-4">
+                    <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 text-ink mt-0.5 flex-shrink-0" />
                     <div>
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted block mb-1">
+                      <span className="text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-muted block mb-1">
                         Core Tangible Deliverable
                       </span>
                       <strong className="text-ink text-sm sm:text-base font-semibold">
@@ -429,21 +429,21 @@ export default function HomePage() {
       </div>
     </section>
 
-      {/* ================= 5. TRUSTED BY OUR CLIENTS (UNIQUE TEMPLATE WITH REVIEWS) ================= */}
-      <section className="py-24 md:py-32 border-t border-line bg-surface/60">
-        <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12">
+      {/* ================= 5. TRUSTED BY OUR CLIENTS (REVIEWS) ================= */}
+      <section className="py-20 sm:py-24 lg:py-28 border-t border-line bg-surface/60">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           <FadeUp>
-            <div className="quiet-tag mb-4">Client Verification &amp; Reviews</div>
-            <h2 className="text-[clamp(2.25rem,5.5vw,4.75rem)] font-bold tracking-tight text-ink leading-[1.04] pb-2">
+            <div className="quiet-tag mb-3">Client Verification &amp; Reviews</div>
+            <h2 className="text-[clamp(1.85rem,3.2vw+0.25rem,3.75rem)] font-bold tracking-tight text-ink leading-[1.04] pb-2">
               Trusted by our clients.
             </h2>
-            <p className="mt-4 text-muted text-base sm:text-lg max-w-2xl leading-relaxed font-light">
+            <p className="mt-3 sm:mt-4 text-muted text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed font-light">
               Direct verification from leadership teams who transformed their manual operations with Anvaya Automation.
             </p>
           </FadeUp>
 
-          {/* Unique 3-Card Reviews Template */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+          {/* Unique 3-Card Reviews */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-12 sm:mt-16">
             {clientReviews.map((review, idx) => (
               <motion.div
                 key={review.id}
@@ -451,32 +451,32 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: idx * 0.1 }}
-                className="quiet-card rounded-[30px] p-8 sm:p-10 border border-line bg-card flex flex-col justify-between hover:shadow-lg transition-all duration-300"
+                className="quiet-card rounded-[26px] sm:rounded-[30px] p-6 sm:p-8 lg:p-9 border border-line bg-card flex flex-col justify-between hover:shadow-lg transition-all duration-300"
               >
                 <div>
                   {/* Star Rating & Domain Tag */}
-                  <div className="flex items-center justify-between pb-6 border-b border-line mb-6">
+                  <div className="flex items-center justify-between pb-5 sm:pb-6 border-b border-line mb-5 sm:mb-6">
                     <div className="flex items-center gap-1 text-champagne">
                       {[...Array(review.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-[#C9B99A] text-[#C9B99A]" />
+                        <Star key={i} className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#C9B99A] text-[#C9B99A]" />
                       ))}
                     </div>
-                    <span className="text-[11px] font-semibold tracking-[0.14em] uppercase px-3 py-1 rounded-pill bg-[#F0EDE5] text-[#55524B]">
+                    <span className="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase px-2.5 sm:px-3 py-1 rounded-pill bg-[#F0EDE5] text-[#55524B]">
                       {review.tag}
                     </span>
                   </div>
 
                   {/* Review Quote */}
-                  <p className="text-base sm:text-lg text-ink font-normal leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base lg:text-lg text-ink font-normal leading-relaxed mb-6">
                     &ldquo;{review.quote}&rdquo;
                   </p>
                 </div>
 
                 {/* Reviewer Meta & Highlight Metric */}
-                <div className="pt-6 border-t border-line">
+                <div className="pt-5 sm:pt-6 border-t border-line">
                   <div className="flex items-center justify-between">
                     <div>
-                      <strong className="text-ink block text-base font-bold">
+                      <strong className="text-ink block text-sm sm:text-base font-bold">
                         {review.client}
                       </strong>
                       <span className="text-xs text-muted font-normal block">
@@ -486,7 +486,7 @@ export default function HomePage() {
                   </div>
 
                   {/* Highlight Metric Pill */}
-                  <div className="mt-4 inline-flex items-center gap-2 bg-[#F0EDE5] px-3.5 py-1.5 rounded-pill text-xs font-semibold text-ink">
+                  <div className="mt-3.5 sm:mt-4 inline-flex items-center gap-2 bg-[#F0EDE5] px-3 sm:px-3.5 py-1.5 rounded-pill text-xs font-semibold text-ink">
                     <span className="w-2 h-2 rounded-full bg-champagne" />
                     <span>{review.metric}</span>
                   </div>
@@ -497,29 +497,29 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= 6. INSIGHTS & IDEAS (WITH THEMATIC IMAGES & CONSISTENT FONT) ================= */}
-      <section className="py-24 md:py-32 border-t border-line bg-bg">
-        <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+      {/* ================= 6. INSIGHTS & IDEAS ================= */}
+      <section className="py-20 sm:py-24 lg:py-28 border-t border-line bg-bg">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-12">
             <FadeUp>
-              <div className="quiet-tag mb-4">Editorial Dispatches</div>
-              <h2 className="text-[clamp(2.25rem,5.5vw,4.75rem)] font-bold tracking-tight leading-[1.04] text-ink pb-2">
+              <div className="quiet-tag mb-3">Editorial Dispatches</div>
+              <h2 className="text-[clamp(1.85rem,3.2vw+0.25rem,3.75rem)] font-bold tracking-tight leading-[1.04] text-ink pb-2">
                 Insights &amp; ideas.
               </h2>
-              <p className="mt-3 text-muted text-base sm:text-lg max-w-xl font-light">
+              <p className="mt-2 sm:mt-3 text-muted text-sm sm:text-base lg:text-lg max-w-xl font-light">
                 Engineering perspectives on artificial intelligence, systems architecture, and sustainable enterprise growth.
               </p>
             </FadeUp>
             <Link
               href="/blog"
-              className="text-[13px] font-semibold tracking-[0.14em] uppercase text-muted hover:text-ink flex items-center gap-1.5 transition-colors"
+              className="text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase text-muted hover:text-ink flex items-center gap-1.5 transition-colors"
             >
               Read all dispatches <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           {/* Equal Height Cards with Thematic Real Images */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {latestBlogs.map((post, idx) => (
               <motion.div
                 key={post.slug}
@@ -532,11 +532,11 @@ export default function HomePage() {
                 <Link
                   href={`/blog/${post.slug}`}
                   data-cursor="read"
-                  className="quiet-card overflow-hidden group flex flex-col justify-between h-full min-h-[380px] border border-line bg-card hover:border-[#cfcbc1] transition-all duration-300"
+                  className="quiet-card overflow-hidden group flex flex-col justify-between h-full min-h-[360px] sm:min-h-[380px] border border-line bg-card hover:border-[#cfcbc1] transition-all duration-300"
                 >
                   <div>
                     {/* Thematic Thumbnail Area */}
-                    <div className="h-48 w-full relative overflow-hidden bg-neutral-200">
+                    <div className="h-44 sm:h-48 w-full relative overflow-hidden bg-neutral-200">
                       <img
                         src={post.imageUrl}
                         alt={post.title}
@@ -546,27 +546,27 @@ export default function HomePage() {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                       
                       <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                        <span className="text-[11px] font-semibold tracking-[0.14em] uppercase bg-surface/90 backdrop-blur-md px-3 py-1 rounded-pill text-ink border border-line">
+                        <span className="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase bg-surface/90 backdrop-blur-md px-2.5 sm:px-3 py-1 rounded-pill text-ink border border-line">
                           {post.category}
                         </span>
-                        <span className="text-[12px] font-medium tracking-[0.14em] uppercase text-ivory drop-shadow-md">
+                        <span className="text-[11px] sm:text-[12px] font-medium tracking-[0.14em] uppercase text-ivory drop-shadow-md">
                           {post.readTime}
                         </span>
                       </div>
                     </div>
 
-                    <div className="p-7">
-                      <h3 className="font-bold text-xl text-ink block group-hover:text-neutral-900 transition-colors leading-snug mb-3">
+                    <div className="p-6 sm:p-7">
+                      <h3 className="font-bold text-lg sm:text-xl text-ink block group-hover:text-neutral-900 transition-colors leading-snug mb-2.5 sm:mb-3">
                         {post.title}
                       </h3>
-                      <p className="text-sm text-muted leading-relaxed line-clamp-2 font-light">
+                      <p className="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2 font-light">
                         {post.summary}
                       </p>
                     </div>
                   </div>
 
-                  <div className="p-7 pt-0 border-t border-line/40 flex items-center justify-between text-xs sm:text-sm text-muted mt-auto">
-                    <span className="text-[12px] font-medium tracking-[0.14em] uppercase">{post.date}</span>
+                  <div className="p-6 sm:p-7 pt-0 border-t border-line/40 flex items-center justify-between text-xs sm:text-sm text-muted mt-auto">
+                    <span className="text-[11px] sm:text-[12px] font-medium tracking-[0.14em] uppercase">{post.date}</span>
                     <span className="inline-flex items-center gap-1.5 font-bold text-ink group-hover:translate-x-1 transition-transform">
                       Read Essay <ArrowUpRight className="w-4 h-4" />
                     </span>
@@ -579,23 +579,23 @@ export default function HomePage() {
       </section>
 
       {/* ================= 7. PROJECT INITIATION CTA ================= */}
-      <section className="relative text-center py-28 md:py-36 border-t border-line overflow-hidden bg-bg">
-        <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 relative z-10">
+      <section className="relative text-center py-20 sm:py-28 lg:py-32 border-t border-line overflow-hidden bg-bg">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
           <FadeUp>
             <div className="max-w-3xl mx-auto">
-              <div className="quiet-tag mb-4">Project Initiation</div>
-              <h2 className="text-[clamp(2.5rem,6vw,5rem)] font-bold tracking-tight text-ink leading-[1.02] pb-2">
+              <div className="quiet-tag mb-3">Project Initiation</div>
+              <h2 className="text-[clamp(2rem,3.8vw+0.25rem,4.25rem)] font-bold tracking-tight text-ink leading-[1.02] pb-2">
                 Ready to make your business effortless?
               </h2>
-              <p className="mt-5 text-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-light">
+              <p className="mt-4 sm:mt-5 text-muted text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed font-light">
                 Let&apos;s evaluate your existing workflows and blueprint an automated growth engine.
               </p>
 
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+              <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 <Magnetic>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2.5 bg-ink text-ivory px-9 py-4 rounded-pill text-sm font-semibold tracking-wide shadow-subtle hover:bg-neutral-800 transition-all select-none min-h-[48px]"
+                    className="inline-flex items-center gap-2.5 bg-ink text-ivory px-7 sm:px-9 py-3.5 sm:py-4 rounded-pill text-xs sm:text-sm font-semibold tracking-wide shadow-subtle hover:bg-neutral-800 transition-all select-none min-h-[46px]"
                     aria-label="Start a project with Anvaya Automation"
                   >
                     <span>Start a project</span>
@@ -604,7 +604,7 @@ export default function HomePage() {
                 </Magnetic>
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 border border-ink/30 text-ink px-8 py-4 rounded-pill text-sm font-medium hover:border-ink transition-all min-h-[48px]"
+                  className="inline-flex items-center gap-2 border border-ink/30 text-ink px-6 sm:px-8 py-3.5 sm:py-4 rounded-pill text-xs sm:text-sm font-medium hover:border-ink transition-all min-h-[46px]"
                 >
                   <span>View all services</span>
                 </Link>

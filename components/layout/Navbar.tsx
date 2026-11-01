@@ -67,29 +67,29 @@ export const Navbar: React.FC = () => {
           opacity: isNavbarVisible ? 1 : 0,
         }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-0 left-0 right-0 z-50 pointer-events-none py-5 md:py-6"
+        className="fixed top-0 left-0 right-0 z-50 pointer-events-none py-4 sm:py-5 lg:py-6"
       >
-        <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <div className="pointer-events-auto flex-1 flex justify-start">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="flex items-center justify-between gap-4 xl:gap-8">
+            {/* Logo: flex-shrink-0 to guarantee it never collapses or overlaps */}
+            <div className="pointer-events-auto flex-shrink-0">
               <Link
                 href="/"
-                className="group font-bold text-[22px] sm:text-[24px] lg:text-[26px] tracking-[-0.03em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center gap-2.5 sm:gap-3"
+                className="group font-bold text-[19px] sm:text-[21px] xl:text-[23px] tracking-[-0.03em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center gap-2.5 sm:gap-3"
               >
                 <img
                   src="/logos/anvaya-emblem-gold-obsidian.png"
                   alt="Anvaya Automation Logo"
-                  className="h-10 sm:h-11 lg:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="h-9 sm:h-10 xl:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                 />
                 <span>Anvaya Automation</span>
               </Link>
             </div>
 
-            {/* Desktop Floating Pill Navbar */}
+            {/* Desktop Floating Pill Navbar: Fits comfortably on laptop screens with fluid gaps & padding */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden md:flex items-center gap-2 lg:gap-3 bg-surface/90 backdrop-blur-md border border-line rounded-pill p-2 shadow-[0_4px_24px_rgba(0,0,0,0.04)] pointer-events-auto"
+              className="hidden min-[1150px]:flex items-center gap-1 xl:gap-2 bg-surface/90 backdrop-blur-md border border-line rounded-pill p-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] pointer-events-auto"
             >
               {navLinks.map((link) => {
                 const isActive =
@@ -101,7 +101,7 @@ export const Navbar: React.FC = () => {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative px-5 lg:px-6 py-2.5 text-[14px] font-semibold rounded-pill transition-colors duration-200 select-none whitespace-nowrap ${
+                    className={`relative px-3.5 xl:px-5 py-2 xl:py-2.5 text-[13px] xl:text-[14px] font-semibold rounded-pill transition-colors duration-200 select-none whitespace-nowrap ${
                       isActive ? 'text-ivory' : 'text-ink hover:text-neutral-900'
                     }`}
                   >
@@ -118,15 +118,27 @@ export const Navbar: React.FC = () => {
               })}
             </nav>
 
-            {/* Top Right: Empty on desktop to keep navigation pill centered; mobile keeps subtle icon */}
-            <div className="flex-1 flex justify-end items-center pointer-events-auto">
+            {/* Top Right: Clean Action Button on Desktop, Hamburger on Mobile/Tablet */}
+            <div className="flex items-center justify-end pointer-events-auto">
+              {/* Mobile / Tablet Menu Button */}
               <button
                 onClick={() => setSidebarOpen(true)}
-                className="flex md:hidden p-2.5 rounded-full border border-line bg-surface/90 text-ink shadow-xs"
+                className="flex min-[1150px]:hidden p-2.5 rounded-full border border-line bg-surface/90 text-ink shadow-xs hover:bg-ink hover:text-ivory transition-colors active:scale-95"
                 aria-label="Open navigation menu"
               >
                 <Menu className="w-5 h-5" />
               </button>
+
+              {/* Desktop Quick Contact Pill to balance the layout */}
+              <div className="hidden min-[1150px]:flex items-center">
+                <Link
+                  href="/contact"
+                  className="text-xs xl:text-sm font-semibold tracking-wide text-ink border border-line hover:border-ink/50 bg-surface/80 hover:bg-surface px-4 xl:px-5 py-2 xl:py-2.5 rounded-pill transition-all inline-flex items-center gap-1.5 shadow-xs"
+                >
+                  <span>Get in touch</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-muted" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -140,7 +152,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: -20 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed top-5 right-6 md:right-12 z-50 pointer-events-auto"
+            className="fixed top-4 sm:top-5 right-5 sm:right-8 lg:right-12 z-50 pointer-events-auto"
           >
             <button
               onClick={() => setSidebarOpen(true)}
@@ -174,14 +186,14 @@ export const Navbar: React.FC = () => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[380px] bg-[#FAF8F5] text-ink border-l border-border p-8 sm:p-10 flex flex-col justify-between shadow-[0_10px_60px_rgba(0,0,0,0.12)] overflow-y-auto"
+              className="fixed top-0 right-0 bottom-0 z-[70] w-full max-w-[380px] bg-[#FAF8F5] text-ink border-l border-border p-6 sm:p-10 flex flex-col justify-between shadow-[0_10px_60px_rgba(0,0,0,0.12)] overflow-y-auto"
             >
               {/* Header */}
               <div className="flex items-center justify-between pb-6 border-b border-border/80">
                 <Link
                   href="/"
                   onClick={() => setSidebarOpen(false)}
-                  className="flex items-center gap-2.5 font-bold text-[22px] sm:text-[24px] tracking-[-0.03em] leading-tight text-ink hover:opacity-85 transition-opacity"
+                  className="flex items-center gap-2.5 font-bold text-[20px] sm:text-[22px] tracking-[-0.03em] leading-tight text-ink hover:opacity-85 transition-opacity"
                 >
                   <img
                     src="/logos/anvaya-emblem-gold-obsidian.png"
@@ -200,7 +212,7 @@ export const Navbar: React.FC = () => {
               </div>
 
               {/* Navigation Links - Generous, airy, balanced */}
-              <div className="py-10 my-auto space-y-2">
+              <div className="py-8 my-auto space-y-2">
                 {navLinks.map((link, idx) => {
                   const isActive =
                     link.href === '/'
@@ -223,7 +235,7 @@ export const Navbar: React.FC = () => {
                             : 'text-[#6F6B63] hover:text-ink hover:bg-black/[0.03] hover:translate-x-1'
                         }`}
                       >
-                        <span className="text-[24px] sm:text-[26px] font-bold tracking-[-0.03em]">
+                        <span className="text-[22px] sm:text-[24px] font-bold tracking-[-0.03em]">
                           {link.label}
                         </span>
 
