@@ -5,6 +5,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { SmoothScroll } from '@/components/ui/SmoothScroll';
 import { FloatingCallPill } from '@/components/ui/FloatingCallPill';
+import { StrategyModal } from '@/components/ui/StrategyModal';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { FirstVisitLoader } from '@/components/ui/FirstVisitLoader';
 import { siteConfig } from '@/data/siteData';
@@ -101,6 +102,7 @@ export default function RootLayout({
           <main className="min-h-screen">{children}</main>
           <Footer />
           <FloatingCallPill />
+          <StrategyModal />
         </SmoothScroll>
       </body>
     </html>

@@ -1,17 +1,17 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { openStrategyModal } from '@/components/ui/StrategyModal';
 
 export const FloatingCallPill: React.FC = () => {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    // Hide completely on contact page
+    // Hide on contact page
     if (pathname === '/contact') {
       setVisible(false);
       return;
@@ -47,15 +47,15 @@ export const FloatingCallPill: React.FC = () => {
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="fixed bottom-[max(1.5rem,calc(env(safe-area-inset-bottom)+1rem))] right-6 z-40"
         >
-          <Link
-            href="/contact"
-            className="flex items-center gap-2.5 bg-ink text-ivory px-5 py-3 rounded-full text-[12px] font-medium tracking-[0.14em] uppercase border border-white/10 shadow-subtle hover:bg-neutral-800 transition-all group select-none min-h-[44px]"
-            aria-label="Book a call with Anvaya Automation"
+          <button
+            onClick={openStrategyModal}
+            className="flex items-center gap-2.5 bg-ink text-ivory px-5 py-3 rounded-full text-[12px] font-medium tracking-[0.14em] uppercase border border-white/10 shadow-subtle hover:bg-neutral-800 transition-all group select-none min-h-[44px] cursor-pointer"
+            aria-label="Book a free strategy call with Anvaya Automation"
           >
             <span className="w-2 h-2 rounded-full bg-champagne" />
             <span>Book a call</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-champagne transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          </button>
         </motion.div>
       )}
     </AnimatePresence>
