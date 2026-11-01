@@ -8,7 +8,7 @@ import ArticleTOC from '@/components/blog/ArticleTOC';
 import ShareButtons from '@/components/blog/ShareButtons';
 import FadeUp from '@/components/ui/FadeUp';
 import Magnetic from '@/components/ui/Magnetic';
-import { ArrowLeft, Clock, Calendar, ArrowRight, User } from 'lucide-react';
+import { ArrowLeft, Clock, Calendar, ArrowRight, User, Linkedin, ArrowUpRight } from 'lucide-react';
 
 interface Props {
   params: {
@@ -49,6 +49,8 @@ export default function BlogDetailPage({ params }: Props) {
     .filter((p) => p.slug !== post.slug)
     .slice(0, 2);
 
+  const authorLinkedinUrl = post.author.linkedin || 'https://www.linkedin.com/in/yash-prajapati-a82bb8264/';
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -63,6 +65,7 @@ export default function BlogDetailPage({ params }: Props) {
         '@type': 'Organization',
         name: post.author.company,
       },
+      sameAs: [authorLinkedinUrl],
     },
     publisher: {
       '@type': 'Organization',
@@ -122,16 +125,23 @@ export default function BlogDetailPage({ params }: Props) {
                         {post.author.name[0]}
                       </div>
                       <div>
-                        <div className="text-xs sm:text-sm font-bold text-ink">
-                          {post.author.name}
-                        </div>
+                        <a
+                          href={authorLinkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/author inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-ink hover:text-[#0A66C2] transition-colors"
+                          title="Connect with Yash Prajapati on LinkedIn"
+                        >
+                          <span>{post.author.name}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5 text-muted group-hover/author:text-[#0A66C2] transition-transform group-hover/author:translate-x-0.5 group-hover/author:-translate-y-0.5" />
+                        </a>
                         <div className="text-[11px] sm:text-xs text-muted font-normal">
                           {post.author.designation} · <span className="font-semibold text-ink/80">{post.author.company}</span>
                         </div>
                       </div>
                     </div>
 
-                    <ShareButtons title={post.title} />
+                    <ShareButtons title={post.title} authorLinkedin={authorLinkedinUrl} />
                   </div>
                 </div>
 
@@ -218,7 +228,7 @@ export default function BlogDetailPage({ params }: Props) {
                   <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white border border-line flex items-center justify-center font-medium text-xs sm:text-sm text-ink flex-shrink-0">
                     <User className="w-4 h-4 text-muted" />
                   </div>
-                  <div>
+                  <div className="flex-1">
                     <h4 className="text-xs sm:text-sm font-bold text-ink">
                       {post.author.name}
                     </h4>
@@ -231,6 +241,20 @@ export default function BlogDetailPage({ params }: Props) {
                     <p className="text-[11px] sm:text-xs text-muted leading-relaxed mt-2 font-light">
                       Focusing on calm, scalable workflows, autonomous AI systems, and resilient software architecture.
                     </p>
+
+                    <a
+                      href={authorLinkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3.5 pt-3 border-t border-line/60 flex items-center justify-between text-xs font-semibold text-ink hover:text-[#0A66C2] transition-colors group"
+                      title="Connect with Yash Prajapati on LinkedIn"
+                    >
+                      <span className="flex items-center gap-1.5">
+                        <Linkedin className="w-3.5 h-3.5 text-[#0A66C2]" />
+                        <span>Connect on LinkedIn</span>
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-muted group-hover:text-[#0A66C2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
                   </div>
                 </div>
               </div>
