@@ -135,7 +135,7 @@ export default function BlogHubPage() {
                         <div className="text-xs sm:text-sm font-semibold text-ink">
                           {featuredPost.author.name}
                           <span className="block text-[11px] sm:text-xs font-normal text-muted">
-                            {featuredPost.author.role}
+                            {featuredPost.author.designation} · <span className="font-semibold text-ink/75">{featuredPost.author.company}</span>
                           </span>
                         </div>
                         <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-ink group-hover:translate-x-1 transition-transform">

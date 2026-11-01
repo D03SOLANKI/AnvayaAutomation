@@ -21,6 +21,8 @@ export interface BlogPost {
   author: {
     name: string;
     role: string;
+    designation: string;
+    company: string;
   };
 }
 
@@ -43,7 +45,9 @@ export const blogsData: BlogPost[] = [
     ],
     author: {
       name: 'Yash Prajapati',
-      role: 'Founder & AI Architect, Anvaya Automation'
+      role: 'Co-Founder & Technical Lead, ANVAYA AUTOMATION',
+      designation: 'Co-Founder & Technical Lead',
+      company: 'ANVAYA AUTOMATION'
     },
     content: {
       intro: 'Most companies do not suffer from a lack of ambitious ideas; they suffer from operational friction. Key operators spend their best intellectual energy copying data between Salesforce and Airtable, retyping invoice line items, or manually drafting routine client email follow-ups.',
@@ -100,8 +104,10 @@ export const blogsData: BlogPost[] = [
       { id: 'structured-json-ld', title: '3. Structured JSON-LD schema' }
     ],
     author: {
-      name: 'Rohan Sharma',
-      role: 'Head of Search, Anvaya Automation'
+      name: 'Yash Prajapati',
+      role: 'Co-Founder & Technical Lead, ANVAYA AUTOMATION',
+      designation: 'Co-Founder & Technical Lead',
+      company: 'ANVAYA AUTOMATION'
     },
     content: {
       intro: 'Modern search optimization is engineering-led. Search engines increasingly prioritize genuine user experience telemetry, fast main-thread execution, and verified organizational authority over superficial on-page tricks.',
@@ -148,8 +154,10 @@ export const blogsData: BlogPost[] = [
       { id: 'cost-and-maintenance', title: '3. Ongoing maintenance costs' }
     ],
     author: {
-      name: 'Aarav Patel',
-      role: 'Principal Engineer, Anvaya Automation'
+      name: 'Yash Prajapati',
+      role: 'Co-Founder & Technical Lead, ANVAYA AUTOMATION',
+      designation: 'Co-Founder & Technical Lead',
+      company: 'ANVAYA AUTOMATION'
     },
     content: {
       intro: 'Founders frequently ask whether they should launch on the web or head straight for the Apple App Store. The correct answer depends entirely on your product frequency and required hardware access.',
@@ -196,8 +204,10 @@ export const blogsData: BlogPost[] = [
       { id: 'intelligent-autoscaling', title: '3. Intelligent autoscaling' }
     ],
     author: {
-      name: 'Aarav Patel',
-      role: 'Principal Engineer, Anvaya Automation'
+      name: 'Yash Prajapati',
+      role: 'Co-Founder & Technical Lead, ANVAYA AUTOMATION',
+      designation: 'Co-Founder & Technical Lead',
+      company: 'ANVAYA AUTOMATION'
     },
     content: {
       intro: 'Unmonitored cloud spending is one of the fastest growing hidden expenses for scaling tech companies. We routinely audit infrastructure accounts and recover thousands of dollars in monthly waste.',
@@ -244,7 +254,9 @@ export const blogsData: BlogPost[] = [
     ],
     author: {
       name: 'Yash Prajapati',
-      role: 'Founder & AI Architect, Anvaya Automation'
+      role: 'Co-Founder & Technical Lead, ANVAYA AUTOMATION',
+      designation: 'Co-Founder & Technical Lead',
+      company: 'ANVAYA AUTOMATION'
     },
     content: {
       intro: 'In 2026, enterprise companies have largely moved on from basic chat interfaces. The true frontier of applied intelligence is deterministic multi-agent swarms.',
@@ -290,8 +302,10 @@ export const blogsData: BlogPost[] = [
       { id: 'the-compounding-advantage', title: '3. Compounding organizational speed' }
     ],
     author: {
-      name: 'Simran Kaur',
-      role: 'Head of Growth, Anvaya Automation'
+      name: 'Yash Prajapati',
+      role: 'Co-Founder & Technical Lead, ANVAYA AUTOMATION',
+      designation: 'Co-Founder & Technical Lead',
+      company: 'ANVAYA AUTOMATION'
     },
     content: {
       intro: 'When marketing operates in one silo, development in another, and client operations in a third, customer experience degrades through miscommunication and delay.',
@@ -339,7 +353,9 @@ export const blogsData: BlogPost[] = [
     ],
     author: {
       name: 'Yash Prajapati',
-      role: 'Founder & AI Architect, Anvaya Automation'
+      role: 'Co-Founder & Technical Lead, ANVAYA AUTOMATION',
+      designation: 'Co-Founder & Technical Lead',
+      company: 'ANVAYA AUTOMATION'
     },
     content: {
       intro: 'In critical sectors like healthcare clinics and financial advisory firms, telephone phone calls remain the primary inbound channel for urgent inquiries, appointments, and high-value customer acquisitions. Yet traditional switchboards and overwhelmed reception desks create chronic hold times, dropped calls, and frustrated clients.',
@@ -395,8 +411,10 @@ export const blogsData: BlogPost[] = [
       { id: 'zero-downtime-deploys', title: '3. Zero-downtime rolling container deploys' }
     ],
     author: {
-      name: 'Aarav Patel',
-      role: 'Principal Engineer, Anvaya Automation'
+      name: 'Yash Prajapati',
+      role: 'Co-Founder & Technical Lead, ANVAYA AUTOMATION',
+      designation: 'Co-Founder & Technical Lead',
+      company: 'ANVAYA AUTOMATION'
     },
     content: {
       intro: 'When client applications scale from thousands to millions of daily requests, legacy monolithic architectures with synchronous blocking I/O rapidly bottleneck. Building resilient, low-latency microservices requires intentional choices in framework concurrency, database connection management, and container autoscaling.',
@@ -444,8 +462,10 @@ export const blogsData: BlogPost[] = [
       { id: 'quiet-luxury-ui-roi', title: '3. The compounding ROI of quiet luxury UI' }
     ],
     author: {
-      name: 'Simran Kaur',
-      role: 'Head of Growth, Anvaya Automation'
+      name: 'Yash Prajapati',
+      role: 'Co-Founder & Technical Lead, ANVAYA AUTOMATION',
+      designation: 'Co-Founder & Technical Lead',
+      company: 'ANVAYA AUTOMATION'
     },
     content: {
       intro: 'Modern digital consumers have zero patience for sluggish web interfaces, visual layout shifts, or bloated legacy CMS templates. In modern digital commerce and SaaS, conversion rate optimization is no longer just a copywriting exercise—it is fundamentally a technical frontend engineering discipline.',

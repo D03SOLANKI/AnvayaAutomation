@@ -58,11 +58,15 @@ export default function BlogDetailPage({ params }: Props) {
     author: {
       '@type': 'Person',
       name: post.author.name,
-      jobTitle: post.author.role,
+      jobTitle: post.author.designation,
+      worksFor: {
+        '@type': 'Organization',
+        name: post.author.company,
+      },
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Anvaya Automation',
+      name: 'ANVAYA AUTOMATION',
       url: 'https://anvayaautomation.com',
     },
   };
@@ -122,7 +126,7 @@ export default function BlogDetailPage({ params }: Props) {
                           {post.author.name}
                         </div>
                         <div className="text-[11px] sm:text-xs text-muted font-normal">
-                          {post.author.role}
+                          {post.author.designation} · <span className="font-semibold text-ink/80">{post.author.company}</span>
                         </div>
                       </div>
                     </div>
@@ -218,8 +222,14 @@ export default function BlogDetailPage({ params }: Props) {
                     <h4 className="text-xs sm:text-sm font-bold text-ink">
                       {post.author.name}
                     </h4>
-                    <p className="text-[11px] sm:text-xs text-muted leading-relaxed mt-1">
-                      {post.author.role}. Focusing on calm, scalable workflows and resilient software architecture.
+                    <p className="text-[11px] sm:text-xs text-[#8C7A5D] font-semibold mt-0.5">
+                      {post.author.designation}
+                    </p>
+                    <p className="text-[10.5px] sm:text-[11px] text-muted font-semibold tracking-wide">
+                      {post.author.company}
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-muted leading-relaxed mt-2 font-light">
+                      Focusing on calm, scalable workflows, autonomous AI systems, and resilient software architecture.
                     </p>
                   </div>
                 </div>
