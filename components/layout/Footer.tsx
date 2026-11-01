@@ -212,43 +212,6 @@ export const Footer: React.FC = () => {
                 <li className="pt-2 text-xs text-[#827D74]">
                   {siteConfig.workingHours}
                 </li>
-                <li className="pt-3 border-t border-white/10">
-                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#827D74] block font-semibold mb-2">
-                    Social Presence
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <a
-                      href={siteConfig.instagramUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Instagram"
-                      title="Follow on Instagram (@anvayaautomation)"
-                      className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] text-[#A8A49B] hover:text-ivory hover:border-[#C9B99A] hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300 hover:scale-105"
-                    >
-                      <InstagramIcon className="w-3.5 h-3.5" />
-                    </a>
-                    <a
-                      href={siteConfig.facebookUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Facebook"
-                      title="Follow on Facebook"
-                      className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] text-[#A8A49B] hover:text-ivory hover:border-[#C9B99A] hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300 hover:scale-105"
-                    >
-                      <FacebookIcon className="w-3.5 h-3.5" />
-                    </a>
-                    <a
-                      href={siteConfig.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="LinkedIn"
-                      title="Connect on LinkedIn"
-                      className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] text-[#A8A49B] hover:text-ivory hover:border-[#C9B99A] hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300 hover:scale-105"
-                    >
-                      <LinkedInIcon className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </li>
               </ul>
             </div>
           </div>
