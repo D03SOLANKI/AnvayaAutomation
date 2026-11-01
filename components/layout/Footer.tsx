@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { siteConfig } from '@/data/siteData';
 import { ArrowRight, Phone, Mail, MessageSquare } from 'lucide-react';
+import { InstagramIcon, FacebookIcon, LinkedInIcon } from '@/components/ui/BrandIcons';
 
 export const Footer: React.FC = () => {
   return (
@@ -23,7 +24,7 @@ export const Footer: React.FC = () => {
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
         {/* 12-Column Balanced Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pb-12 sm:pb-16 border-b border-white/10 items-start">
-          {/* Left Column (5 cols): Heading & Direct Inquiry */}
+          {/* Left Column (5 cols): Heading, Direct Inquiry & Social Media */}
           <div className="lg:col-span-5 space-y-5 sm:space-y-6">
             <Link href="/" className="inline-flex items-center gap-2.5 sm:gap-3 group mb-2">
               <img
@@ -41,6 +42,8 @@ export const Footer: React.FC = () => {
             <p className="text-sm sm:text-base text-[#A8A49B] font-light max-w-sm leading-relaxed">
               Quiet luxury AI automation, custom software engineering, and compound growth infrastructure composed into one seamless studio.
             </p>
+
+            {/* Inquiry CTAs */}
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link
                 href="/contact"
@@ -57,6 +60,43 @@ export const Footer: React.FC = () => {
               >
                 <MessageSquare className="w-3.5 h-3.5 text-champagne" />
                 <span>WhatsApp</span>
+              </a>
+            </div>
+
+            {/* Official Social Media Channels */}
+            <div className="pt-2 flex items-center gap-2.5">
+              <span className="text-[11px] uppercase tracking-[0.16em] text-[#827D74] font-medium mr-1 select-none">
+                Follow Studio
+              </span>
+              <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Anvaya Automation on Instagram"
+                title="Instagram (@anvayaautomation)"
+                className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[#A8A49B] hover:text-ivory hover:border-[#C9B99A] hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 group"
+              >
+                <InstagramIcon className="w-4 h-4 transition-transform group-hover:scale-110" />
+              </a>
+              <a
+                href={siteConfig.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Connect with Anvaya Automation on Facebook"
+                title="Facebook"
+                className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[#A8A49B] hover:text-ivory hover:border-[#C9B99A] hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 group"
+              >
+                <FacebookIcon className="w-4 h-4 transition-transform group-hover:scale-110" />
+              </a>
+              <a
+                href={siteConfig.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Connect with Anvaya Automation on LinkedIn"
+                title="LinkedIn"
+                className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] text-[#A8A49B] hover:text-ivory hover:border-[#C9B99A] hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 group"
+              >
+                <LinkedInIcon className="w-3.5 h-3.5 transition-transform group-hover:scale-110" />
               </a>
             </div>
           </div>
@@ -172,6 +212,43 @@ export const Footer: React.FC = () => {
                 <li className="pt-2 text-xs text-[#827D74]">
                   {siteConfig.workingHours}
                 </li>
+                <li className="pt-3 border-t border-white/10">
+                  <span className="text-[11px] uppercase tracking-[0.14em] text-[#827D74] block font-semibold mb-2">
+                    Social Presence
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={siteConfig.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                      title="Follow on Instagram (@anvayaautomation)"
+                      className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] text-[#A8A49B] hover:text-ivory hover:border-[#C9B99A] hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300 hover:scale-105"
+                    >
+                      <InstagramIcon className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={siteConfig.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Facebook"
+                      title="Follow on Facebook"
+                      className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] text-[#A8A49B] hover:text-ivory hover:border-[#C9B99A] hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300 hover:scale-105"
+                    >
+                      <FacebookIcon className="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href={siteConfig.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn"
+                      title="Connect on LinkedIn"
+                      className="w-8 h-8 rounded-full border border-white/15 bg-white/[0.04] text-[#A8A49B] hover:text-ivory hover:border-[#C9B99A] hover:bg-white/[0.08] flex items-center justify-center transition-all duration-300 hover:scale-105"
+                    >
+                      <LinkedInIcon className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </li>
               </ul>
             </div>
           </div>
@@ -185,12 +262,46 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom copyright and legal line */}
+        {/* Bottom copyright, social channels, and legal line */}
         <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-[#827D74] font-medium tracking-wide gap-4">
           <div className="flex items-center gap-2.5">
             <img src="/logos/anvaya-emblem-gold-obsidian.png" alt="Anvaya Logo" className="w-4 h-4 object-contain opacity-75" />
             <span>© {new Date().getFullYear()} Anvaya Automation. All rights reserved.</span>
           </div>
+
+          <div className="flex items-center gap-3">
+            <a
+              href={siteConfig.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="text-[#827D74] hover:text-[#C9B99A] transition-colors p-1"
+              title="Instagram"
+            >
+              <InstagramIcon className="w-4 h-4" />
+            </a>
+            <a
+              href={siteConfig.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="text-[#827D74] hover:text-[#C9B99A] transition-colors p-1"
+              title="Facebook"
+            >
+              <FacebookIcon className="w-4 h-4" />
+            </a>
+            <a
+              href={siteConfig.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-[#827D74] hover:text-[#C9B99A] transition-colors p-1"
+              title="LinkedIn"
+            >
+              <LinkedInIcon className="w-4 h-4" />
+            </a>
+          </div>
+
           <div className="flex flex-wrap items-center gap-3 sm:gap-5">
             <Link href="/privacy" className="hover:text-ivory transition-colors">
               Privacy Policy

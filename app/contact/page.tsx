@@ -2,11 +2,12 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MessageSquare, Clock, MapPin, CheckCircle, ArrowRight, Loader2 } from 'lucide-react';
+import { Mail, Phone, MessageSquare, Clock, MapPin, CheckCircle, ArrowRight, Loader2, Sparkles } from 'lucide-react';
 import { FadeUp } from '@/components/ui/FadeUp';
 import { Magnetic } from '@/components/ui/Magnetic';
 import { submitContactAction, ContactActionResult } from '@/app/actions/contact';
 import { siteConfig } from '@/data/siteData';
+import { InstagramIcon, FacebookIcon, LinkedInIcon } from '@/components/ui/BrandIcons';
 
 const serviceOptions = [
   'AI Automation',
@@ -114,19 +115,89 @@ export default function ContactPage() {
                     </span>
                   </div>
                 </div>
+
+                {/* Official Social Channels Touchpoint */}
+                <div className="flex items-start gap-4 pt-1">
+                  <Sparkles className="w-5 h-5 text-champagne mt-1 flex-shrink-0" />
+                  <div>
+                    <span className="text-[11px] sm:text-[12px] uppercase tracking-[0.14em] text-muted block font-semibold">Social Profiles</span>
+                    <div className="flex flex-wrap items-center gap-2 pt-2">
+                      <a
+                        href={siteConfig.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-[#8C7A5D] hover:bg-white text-xs font-semibold text-ink hover:text-[#8C7A5D] transition-all duration-300 shadow-2xs hover:scale-102"
+                        title="Follow @anvayaautomation on Instagram"
+                        aria-label="Instagram Profile"
+                      >
+                        <InstagramIcon className="w-3.5 h-3.5 text-[#8C7A5D] group-hover:scale-110 transition-transform" />
+                        <span>Instagram</span>
+                      </a>
+                      <a
+                        href={siteConfig.facebookUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-[#8C7A5D] hover:bg-white text-xs font-semibold text-ink hover:text-[#8C7A5D] transition-all duration-300 shadow-2xs hover:scale-102"
+                        title="Visit ANVAYA AUTOMATION on Facebook"
+                        aria-label="Facebook Profile"
+                      >
+                        <FacebookIcon className="w-3.5 h-3.5 text-[#8C7A5D] group-hover:scale-110 transition-transform" />
+                        <span>Facebook</span>
+                      </a>
+                      <a
+                        href={siteConfig.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-line bg-card hover:border-[#8C7A5D] hover:bg-white text-xs font-semibold text-ink hover:text-[#8C7A5D] transition-all duration-300 shadow-2xs hover:scale-102"
+                        title="Connect on LinkedIn"
+                        aria-label="LinkedIn Profile"
+                      >
+                        <LinkedInIcon className="w-3.5 h-3.5 text-[#8C7A5D] group-hover:scale-110 transition-transform" />
+                        <span>LinkedIn</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Quick Actions */}
               <div className="pt-6 sm:pt-8 space-y-4">
-                <a
-                  href="https://wa.me/919313220796"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-line bg-card hover:border-ink text-xs sm:text-sm font-semibold transition-colors min-h-[44px]"
-                >
-                  <MessageSquare className="w-4 h-4 text-champagne" />
-                  <span>Chat on WhatsApp (+91 9313220796)</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://wa.me/919313220796"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full border border-line bg-card hover:border-ink text-xs sm:text-sm font-semibold transition-colors min-h-[44px] flex-1 sm:flex-initial"
+                  >
+                    <MessageSquare className="w-4 h-4 text-champagne" />
+                    <span>Chat on WhatsApp (+91 9313220796)</span>
+                  </a>
+
+                  {/* Social Buttons */}
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={siteConfig.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-line bg-card hover:border-[#8C7A5D] hover:bg-white text-ink hover:text-[#8C7A5D] transition-all duration-300 shadow-2xs hover:scale-105 active:scale-95 group"
+                      aria-label="Follow Anvaya Automation on Instagram"
+                      title="Follow @anvayaautomation on Instagram"
+                    >
+                      <InstagramIcon className="w-4 h-4 transition-transform group-hover:scale-110" />
+                    </a>
+
+                    <a
+                      href={siteConfig.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-line bg-card hover:border-[#8C7A5D] hover:bg-white text-ink hover:text-[#8C7A5D] transition-all duration-300 shadow-2xs hover:scale-105 active:scale-95 group"
+                      aria-label="Connect with Anvaya Automation on Facebook"
+                      title="Connect on Facebook"
+                    >
+                      <FacebookIcon className="w-4 h-4 transition-transform group-hover:scale-110" />
+                    </a>
+                  </div>
+                </div>
 
                 <div className="p-5 sm:p-6 rounded-[20px] bg-white/70 border border-line text-xs sm:text-sm text-muted leading-relaxed mt-4">
                   <strong className="text-ink block mb-1 font-bold">Our Response Commitment</strong>

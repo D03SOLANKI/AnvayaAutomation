@@ -9,11 +9,15 @@ export const siteConfig = {
   secondaryPhone: '+91 9624865617',
   whatsappNumber: '9313220796',
   whatsappUrl: 'https://wa.me/919313220796',
+  instagramUrl: 'https://www.instagram.com/anvayaautomation/?utm_source=ig_web_button_share_sheet',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61595796339977',
+  linkedinUrl: 'https://linkedin.com/company/anvaya-automation',
   address: 'Ahmedabad, Gujarat, India (Partnering with global clients)',
   workingHours: 'Mon–Sat, 10:00 AM – 7:00 PM IST',
   socials: [
+    { name: 'Instagram', url: 'https://www.instagram.com/anvayaautomation/?utm_source=ig_web_button_share_sheet' },
+    { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61595796339977' },
     { name: 'LinkedIn', url: 'https://linkedin.com/company/anvaya-automation' },
-    { name: 'Instagram', url: 'https://instagram.com/anvayaautomation' },
     { name: 'WhatsApp', url: 'https://wa.me/919313220796' },
   ],
   navLinks: [

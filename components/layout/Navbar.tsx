@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/data/siteData';
+import { InstagramIcon, FacebookIcon, LinkedInIcon } from '@/components/ui/BrandIcons';
 
 export const Navbar: React.FC = () => {
   const pathname = usePathname();
@@ -252,8 +253,47 @@ export const Navbar: React.FC = () => {
                 })}
               </div>
 
+              {/* Drawer Social Touchpoints */}
+              <div className="pt-6 pb-2 border-t border-border/80 flex items-center justify-between">
+                <span className="text-[11px] font-medium tracking-[0.14em] uppercase text-muted">
+                  Follow
+                </span>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={siteConfig.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="w-8 h-8 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-[#8C7A5D] flex items-center justify-center transition-all shadow-2xs"
+                    title="Follow on Instagram"
+                  >
+                    <InstagramIcon className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={siteConfig.facebookUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Facebook"
+                    className="w-8 h-8 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-[#8C7A5D] flex items-center justify-center transition-all shadow-2xs"
+                    title="Connect on Facebook"
+                  >
+                    <FacebookIcon className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={siteConfig.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="w-8 h-8 rounded-full border border-border bg-white text-ink/70 hover:text-ink hover:border-[#8C7A5D] flex items-center justify-center transition-all shadow-2xs"
+                    title="Connect on LinkedIn"
+                  >
+                    <LinkedInIcon className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              </div>
+
               {/* Footer */}
-              <div className="pt-6 border-t border-border/80 flex items-center justify-between text-[11px] text-muted">
+              <div className="pt-4 border-t border-border/40 flex items-center justify-between text-[11px] text-muted">
                 <span>© {siteConfig.name}</span>
                 <span className="font-mono text-[11px] font-medium text-ink/70">EST. 2026</span>
               </div>

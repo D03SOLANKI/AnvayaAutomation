@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Copy, Check, Twitter, Linkedin } from 'lucide-react';
+import { Copy, Check } from 'lucide-react';
+import { XTwitterIcon, LinkedInIcon } from '@/components/ui/BrandIcons';
 
 interface Props {
   title: string;
@@ -51,7 +52,7 @@ export default function ShareButtons({
         className="w-8 h-8 rounded-full border border-[var(--line)] bg-[var(--card)] hover:border-[var(--ink)] flex items-center justify-center text-[var(--mut)] hover:text-[var(--ink)] transition-colors"
         title="Share on X"
       >
-        <Twitter className="w-3.5 h-3.5" />
+        <XTwitterIcon className="w-3 h-3" />
       </button>
 
       <a
@@ -62,7 +63,7 @@ export default function ShareButtons({
         className="w-8 h-8 rounded-full border border-[var(--line)] bg-[var(--card)] hover:border-[#0A66C2] flex items-center justify-center text-[var(--mut)] hover:text-[#0A66C2] transition-colors"
         title="Connect with Yash Prajapati on LinkedIn"
       >
-        <Linkedin className="w-3.5 h-3.5" />
+        <LinkedInIcon className="w-3 h-3" />
       </a>
     </div>
   );
