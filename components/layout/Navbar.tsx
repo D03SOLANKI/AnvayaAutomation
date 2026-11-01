@@ -70,10 +70,10 @@ export const Navbar: React.FC = () => {
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         className="fixed top-0 left-0 right-0 z-50 pointer-events-none py-4 sm:py-5 lg:py-6"
       >
-        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="flex items-center justify-between gap-4 xl:gap-8">
+        <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 relative">
+          <div className="flex items-center justify-between">
             {/* Logo: flex-shrink-0 to guarantee it never collapses or overlaps */}
-            <div className="pointer-events-auto flex-shrink-0">
+            <div className="pointer-events-auto flex-shrink-0 z-10">
               <Link
                 href="/"
                 className="group font-bold text-[19px] sm:text-[21px] xl:text-[23px] tracking-[-0.03em] leading-none text-ink hover:opacity-85 transition-all select-none whitespace-nowrap inline-flex items-center gap-2.5 sm:gap-3"
@@ -87,10 +87,10 @@ export const Navbar: React.FC = () => {
               </Link>
             </div>
 
-            {/* Desktop Floating Pill Navbar: Fits comfortably on laptop screens with fluid gaps & padding */}
+            {/* Desktop Floating Pill Navbar: Dead-center anchored to the exact 50% viewport/container center */}
             <nav
               aria-label="Primary Navigation"
-              className="hidden min-[1150px]:flex items-center gap-1 xl:gap-2 bg-surface/90 backdrop-blur-md border border-line rounded-pill p-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] pointer-events-auto"
+              className="hidden min-[1150px]:flex items-center gap-1 xl:gap-2 bg-surface/90 backdrop-blur-md border border-line rounded-pill p-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] pointer-events-auto absolute left-1/2 -translate-x-1/2 z-10"
             >
               {navLinks.map((link) => {
                 const isActive =
