@@ -4,8 +4,24 @@ import { ArrowLeft, Lock, Mail, ShieldCheck } from 'lucide-react';
 import { siteConfig } from '@/data/siteData';
 
 export const metadata = {
-  title: 'Privacy Policy — Anvaya Automation',
+  title: 'Privacy Policy',
   description: 'Privacy Policy explaining how Anvaya Automation collects, protects, and handles client data and enterprise information.',
+  alternates: {
+    canonical: 'https://www.anvayaautomation.com/privacy',
+  },
+  openGraph: {
+    type: 'website',
+    title: 'Privacy Policy | Anvaya Automation',
+    description: 'Privacy Policy explaining how Anvaya Automation collects, protects, and handles client data.',
+    url: 'https://www.anvayaautomation.com/privacy',
+    images: [{ url: siteConfig.ogImageUrl, width: 1200, height: 630, alt: 'Anvaya Automation Privacy Policy' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | Anvaya Automation',
+    description: 'Strict zero-data-retention AI privacy policy and data governance standards.',
+    images: [siteConfig.ogImageUrl],
+  },
 };
 
 export default function PrivacyPage() {

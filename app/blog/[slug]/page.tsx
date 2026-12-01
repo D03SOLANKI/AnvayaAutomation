@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { blogsData } from '@/data/blogsData';
+import { siteConfig } from '@/data/siteData';
+import { getBlogPostSchema, parseMonthYearToIso } from '@/lib/schema';
 import ReadingProgressBar from '@/components/blog/ReadingProgressBar';
 import ArticleTOC from '@/components/blog/ArticleTOC';
 import ShareButtons from '@/components/blog/ShareButtons';
@@ -24,16 +26,47 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = blogsData.find((p) => p.slug === params.slug);
-  if (!post) return { title: 'Article Not Found | Anvaya Automation' };
+  if (!post) return { title: 'Article Not Found' };
+
+  const pageUrl = `${siteConfig.url}/blog/${post.slug}`;
+  const publishedIso = parseMonthYearToIso(post.date);
 
   return {
-    title: `${post.title} | Anvaya Automation`,
+    title: post.title,
     description: post.summary,
+    keywords: [
+      post.category,
+      post.title,
+      'Anvaya Automation',
+      post.author.name,
+      ...post.toc.map((t) => t.title.replace(/^\d+\.\s*/, '')),
+    ],
+    authors: [{ name: post.author.name, url: post.author.linkedin || siteConfig.founder.linkedinUrl }],
+    alternates: {
+      canonical: pageUrl,
+    },
     openGraph: {
       title: `${post.title} | Anvaya Automation`,
       description: post.summary,
       type: 'article',
+      url: pageUrl,
+      publishedTime: publishedIso,
       authors: [post.author.name],
+      section: post.category,
+      images: [
+        {
+          url: post.imageUrl,
+          width: 1200,
+          height: 800,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${post.title} | Anvaya Automation`,
+      description: post.summary,
+      images: [post.imageUrl],
     },
   };
 }
@@ -45,34 +78,13 @@ export default function BlogDetailPage({ params }: Props) {
     notFound();
   }
 
+  const pageUrl = `${siteConfig.url}/blog/${post.slug}`;
   const relatedPosts = blogsData
     .filter((p) => p.slug !== post.slug)
     .slice(0, 2);
 
-  const authorLinkedinUrl = post.author.linkedin || 'https://www.linkedin.com/in/yash-prajapati-a82bb8264/';
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.summary,
-    datePublished: '2026-10-01',
-    author: {
-      '@type': 'Person',
-      name: post.author.name,
-      jobTitle: post.author.designation,
-      worksFor: {
-        '@type': 'Organization',
-        name: post.author.company,
-      },
-      sameAs: [authorLinkedinUrl],
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'ANVAYA AUTOMATION',
-      url: 'https://anvayaautomation.com',
-    },
-  };
+  const authorLinkedinUrl = post.author.linkedin || siteConfig.founder.linkedinUrl;
+  const jsonLd = getBlogPostSchema(post, pageUrl);
 
   return (
     <>
@@ -86,20 +98,19 @@ export default function BlogDetailPage({ params }: Props) {
         <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
           {/* Breadcrumb & Back */}
           <FadeUp>
-            <div className="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-muted mb-6 sm:mb-8">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-muted mb-6 sm:mb-8">
               <Link href="/blog" className="inline-flex items-center gap-1.5 hover:text-ink transition-colors">
                 <ArrowLeft className="w-3.5 h-3.5" /> Back to blog
               </Link>
               <span>/</span>
-              <span>{post.category}</span>
-            </div>
+              <span className="text-ink">{post.category}</span>
+            </nav>
           </FadeUp>
 
           {/* Article Header & Editorial Layout */}
           <FadeUp delay={0.1}>
             <div className="pb-8 sm:pb-10 mb-8 sm:mb-12 border-b border-line">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
-                {/* Left: Article Title, Meta, Author */}
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-[11px] sm:text-[12px] font-semibold tracking-[0.14em] uppercase text-muted mb-4 sm:mb-5">
                     <span className="px-2.5 sm:px-3 py-1 rounded-pill bg-card border border-line text-ink">
@@ -160,10 +171,19 @@ export default function BlogDetailPage({ params }: Props) {
             </div>
           </FadeUp>
 
-          {/* Main Content Layout with 680px Reading Column + Sticky Sidebar */}
+          {/* Main Content Layout with Reading Column + Sticky Sidebar */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
-            {/* Reading Column */}
             <div className="lg:col-span-8 max-w-[700px]">
+              {/* Answer-First Summary Box (AEO / GEO Quick Summary) */}
+              <div className="mb-8 p-5 sm:p-6 rounded-[20px] bg-surface border border-line">
+                <span className="text-[10.5px] uppercase tracking-[0.16em] text-[#8C7A5D] font-bold block mb-1.5">
+                  Executive Summary
+                </span>
+                <p className="text-sm sm:text-base text-ink font-normal leading-relaxed">
+                  {post.summary}
+                </p>
+              </div>
+
               <p className="text-lg sm:text-xl lg:text-2xl text-ink font-normal leading-relaxed mb-8 sm:mb-10 pb-6 sm:pb-8 border-b border-line">
                 {post.content.intro}
               </p>

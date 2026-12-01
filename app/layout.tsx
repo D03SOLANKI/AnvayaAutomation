@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter_Tight, Instrument_Serif } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
@@ -9,6 +9,7 @@ import { StrategyModal } from '@/components/ui/StrategyModal';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { FirstVisitLoader } from '@/components/ui/FirstVisitLoader';
 import { siteConfig } from '@/data/siteData';
+import { getGlobalEntityGraphSchema } from '@/lib/schema';
 
 const interTight = Inter_Tight({
   subsets: ['latin'],
@@ -25,36 +26,54 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  themeColor: '#FAF8F5',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: 'Anvaya Automation — Intelligence, refined.',
+    default: 'Anvaya Automation — AI Automation, Web Development & Growth Engineering',
     template: '%s | Anvaya Automation',
   },
   description: siteConfig.description,
-  keywords: [
-    'AI automation services',
-    'web application development',
-    'mobile app development',
-    'cloud infrastructure and DevOps',
-    'SEO services',
-    'digital marketing',
-    'autonomous AI agents',
+  applicationName: siteConfig.name,
+  keywords: siteConfig.keywords,
+  authors: [
+    { name: siteConfig.founder.name, url: siteConfig.founder.linkedinUrl },
+    { name: siteConfig.name, url: siteConfig.url },
   ],
-  authors: [{ name: 'Anvaya Automation' }],
-  creator: 'Anvaya Automation',
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: 'Technology',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: siteConfig.url,
-    title: 'Anvaya Automation — Intelligence, refined.',
+    title: 'Anvaya Automation — AI Automation, Web Development & Growth Engineering',
     description: siteConfig.description,
-    siteName: 'Anvaya Automation',
+    siteName: siteConfig.name,
+    images: [
+      {
+        url: siteConfig.ogImageUrl,
+        width: 1200,
+        height: 630,
+        alt: 'Anvaya Automation — Intelligence, refined for real business.',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Anvaya Automation — Intelligence, refined.',
+    title: 'Anvaya Automation — AI Automation, Web Development & Growth Engineering',
     description: siteConfig.description,
+    images: [siteConfig.ogImageUrl],
   },
   icons: {
     icon: '/logos/anvaya-emblem-gold-obsidian.png',
@@ -63,6 +82,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
@@ -71,24 +97,17 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Anvaya Automation',
-    url: siteConfig.url,
-    logo: `${siteConfig.url}/logo.png`,
-    description: siteConfig.description,
-    email: siteConfig.email,
-    telephone: siteConfig.phone,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: siteConfig.address,
-    },
-  };
+  const jsonLd = getGlobalEntityGraphSchema();
 
   return (
     <html lang="en" className={`${interTight.variable} ${instrumentSerif.variable}`}>
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="Anvaya Automation LLMs.txt"
+          href={`${siteConfig.url}/llms.txt`}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

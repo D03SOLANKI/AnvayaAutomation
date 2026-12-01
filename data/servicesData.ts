@@ -8,6 +8,12 @@ export interface ServiceDetail {
   imageUrl: string;
   summary: string;
   description: string;
+  idealFor: string;
+  timeline: string;
+  keyMetric: string;
+  seoTitle: string;
+  seoDescription: string;
+  keywords: string[];
   disciplines: string[];
   deliverables: string[];
   techStack: string[];
@@ -26,6 +32,21 @@ export const servicesData: ServiceDetail[] = [
     imageUrl: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80',
     summary: 'Autonomous workflows, agents and intelligent chatbots that quietly do the work.',
     description: 'We design and deploy autonomous agent swarms, intelligent document processing pipelines, and event-driven software bridges that eliminate repetitive human busywork without sacrificing precision.',
+    idealFor: 'Operations teams, clinics, financial firms & high-volume lead pipelines',
+    timeline: '10–14 business days (focused workflows)',
+    keyMetric: '20+ hrs/week saved · 91%–100% call/workflow autonomy',
+    seoTitle: 'AI Automation Services & Autonomous AI Agents',
+    seoDescription: 'Custom AI automation services, deterministic AI agents, Voice AI receptionists, IVR scheduling, and n8n workflow engineering by Anvaya Automation in Ahmedabad & worldwide.',
+    keywords: [
+      'AI automation services',
+      'autonomous AI agents',
+      'business workflow automation',
+      'AI voice receptionist',
+      'IVR appointment automation',
+      'n8n workflow automation India',
+      'enterprise RAG chatbots',
+      'intelligent document extraction',
+    ],
     disciplines: ['Workflow automation', 'Autonomous AI agents', 'CRM and lead routing', 'Intelligent document extraction'],
     deliverables: [
       'Comprehensive process audit & friction mapping',
@@ -52,6 +73,10 @@ export const servicesData: ServiceDetail[] = [
       {
         question: 'How quickly can an automation pipeline be deployed?',
         answer: 'Focused workflows (such as lead triage or invoice extraction) are typically in production within 10 to 14 business days.'
+      },
+      {
+        question: 'Does Anvaya Automation build AI Voice Receptionists and IVR systems?',
+        answer: 'Yes. We engineer sub-600ms Voice AI receptionists and multi-language IVR scheduling systems integrated with Twilio, Google Calendar, WhatsApp Business API, and enterprise CRMs.'
       }
     ]
   },
@@ -65,6 +90,19 @@ export const servicesData: ServiceDetail[] = [
     imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
     summary: 'SaaS platforms, executive dashboards and portals built for sub-second speed.',
     description: 'We engineer high-performance web software using Next.js, React, and TypeScript. Focused on sub-second interactions, calm aesthetic typography, and clean architectures that scale gracefully.',
+    idealFor: 'SaaS founders, multi-location brands & B2B client portals',
+    timeline: '6–10 weeks (2-week agile sprints)',
+    keyMetric: 'Sub-second TTFB · 84% automated renewals · 3.2x faster check-in',
+    seoTitle: 'Custom Web Application & Next.js SaaS Development',
+    seoDescription: 'Custom Next.js, React, TypeScript web applications, SaaS platforms, executive dashboards, and high-speed customer portals built with full IP ownership.',
+    keywords: [
+      'custom web application development',
+      'Next.js development agency',
+      'SaaS platform engineering',
+      'TypeScript React developers India',
+      'enterprise dashboard development',
+      'progressive web app development Ahmedabad',
+    ],
     disciplines: ['SaaS platforms', 'Executive dashboards', 'Customer portals', 'E-commerce engines'],
     deliverables: [
       'Figma design system with quiet luxury minimalism',
@@ -87,6 +125,10 @@ export const servicesData: ServiceDetail[] = [
       {
         question: 'What is your typical project timeline?',
         answer: 'Most custom SaaS platforms and portals are delivered in 6 to 10 weeks across iterative two-week development sprints.'
+      },
+      {
+        question: 'Do we receive 100% ownership of the source code and IP?',
+        answer: 'Yes. Every client receives full source code ownership in clean Git repositories with zero vendor lock-in or recurring licensing fees.'
       }
     ]
   },
@@ -100,6 +142,19 @@ export const servicesData: ServiceDetail[] = [
     imageUrl: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
     summary: 'DevOps automation, resilient cloud pipelines, and isolated VPC architecture.',
     description: 'We construct immutable infrastructure using AWS, Docker, and Terraform. Ensuring 99.99% uptime, zero-downtime rolling deployments, and ironclad enterprise data isolation.',
+    idealFor: 'Scaling tech teams, healthcare & compliance-sensitive workloads',
+    timeline: '2–4 weeks (infrastructure & migration)',
+    keyMetric: '30%–50% cloud bill reduction · 99.99% uptime architecture',
+    seoTitle: 'Cloud Infrastructure, DevOps Automation & AWS/GCP Architecture',
+    seoDescription: 'Resilient AWS & Google Cloud architecture, Docker & Kubernetes orchestration, Terraform IaC, CI/CD automation, and 30–50% cloud cost optimization.',
+    keywords: [
+      'cloud infrastructure engineering',
+      'DevOps automation agency',
+      'AWS and GCP architecture India',
+      'Docker Kubernetes consulting',
+      'Terraform infrastructure as code',
+      'cloud cost optimization services',
+    ],
     disciplines: ['AWS & GCP architecture', 'Kubernetes & Docker', 'CI/CD pipeline automation', 'Cost optimization'],
     deliverables: [
       'Infrastructure as Code (IaC) via Terraform with version control',
@@ -117,7 +172,15 @@ export const servicesData: ServiceDetail[] = [
     faqs: [
       {
         question: 'Can you lower our existing AWS or cloud bills?',
-        answer: 'Yes. Our cloud audits consistently eliminate 30% to 50% of wasted compute costs by right-sizing instances, implementing autoscaling, and migrating to serverless compute where appropriate.'
+        answer: 'Yes. Our cloud audits consistently eliminate 30% to 50% of wasted compute costs by right-sizing instances, implementing autoscaling, migrating to ARM Graviton instances, and eliminating idle NAT gateway or storage sprawl.'
+      },
+      {
+        question: 'Do you migrate live production workloads without downtime?',
+        answer: 'Yes. We execute staged blue-green and rolling deployments backed by replicated databases and health-checked DNS cutovers so active users experience zero interruption.'
+      },
+      {
+        question: 'How do you secure private AI models and enterprise data in the cloud?',
+        answer: 'We deploy workloads inside isolated Virtual Private Clouds (VPCs), configure strict IAM least-privilege boundaries, enforce TLS 1.3 and AES-256 encryption, and route AI traffic only through zero-data-retention enterprise endpoints.'
       }
     ]
   },
@@ -130,25 +193,47 @@ export const servicesData: ServiceDetail[] = [
     iconSymbol: '↗',
     imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
     summary: 'Programmatic SEO, technical website speed, and compounding organic search rankings.',
-    description: 'We combine rigorous technical site optimization with semantic topical authority. Engineering web architectures that search engines index effortlessly and reward with durable first-page visibility.',
-    disciplines: ['Technical SEO audits', 'Programmatic page generation', 'Core Web Vitals tuning', 'Semantic content strategy'],
+    description: 'We combine rigorous technical site optimization with semantic topical authority, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) so search engines and AI platforms surface and recommend your brand.',
+    idealFor: 'B2B service companies, SaaS brands & multi-service enterprises',
+    timeline: '4–6 weeks technical lift · 3–6 months compounding authority',
+    keyMetric: 'Core Web Vitals green · Google + AI Search citation readiness',
+    seoTitle: 'Technical SEO, AEO & Generative Engine Optimization (GEO) Services',
+    seoDescription: 'Engineering-led technical SEO, Answer Engine Optimization (AEO), and Generative Engine Optimization (GEO) for Google, ChatGPT, Gemini, and Perplexity rankings.',
+    keywords: [
+      'technical SEO services',
+      'generative engine optimization GEO',
+      'answer engine optimization AEO',
+      'programmatic SEO agency India',
+      'Core Web Vitals optimization',
+      'JSON-LD schema markup implementation',
+      'AI search optimization ChatGPT Perplexity',
+    ],
+    disciplines: ['Technical SEO audits', 'AEO & GEO visibility engineering', 'Programmatic page generation', 'Core Web Vitals tuning'],
     deliverables: [
       'Comprehensive technical audit covering indexing, crawl budget & canonicals',
-      'Core Web Vitals optimization achieving green scores across LCP, FID, and CLS',
-      'Semantic keyword clustering and high-intent topical hierarchy maps',
-      'Automated schema markup (JSON-LD) implementation across all templates'
+      'Core Web Vitals optimization achieving green scores across LCP, INP, and CLS',
+      'Semantic keyword clustering and answer-first topical hierarchy maps',
+      'Comprehensive JSON-LD schema markup & llms.txt AI-discovery implementation'
     ],
-    techStack: ['Next.js SSR', 'Schema.org', 'Google Search Console', 'Ahrefs', 'Screaming Frog', 'Vercel Analytics'],
+    techStack: ['Next.js SSR', 'Schema.org', 'llms.txt', 'Google Search Console', 'Ahrefs', 'Screaming Frog', 'Vercel Analytics'],
     process: [
       { step: '01', title: 'Audit', desc: 'Full crawl of existing site to identify broken links, redirect chains, and indexing blocks.' },
       { step: '02', title: 'Speed', desc: 'Code-splitting and asset optimization to achieve sub-second Core Web Vitals.' },
-      { step: '03', title: 'Structure', desc: 'Building semantic topical hubs that establish definitive niche domain authority.' },
-      { step: '04', title: 'Tracking', desc: 'Monthly ranking telemetry and organic conversion attribution dashboards.' }
+      { step: '03', title: 'Structure', desc: 'Building semantic topical hubs, structured schema, and AEO/GEO answer blocks for search & AI engines.' },
+      { step: '04', title: 'Tracking', desc: 'Monthly ranking telemetry, AI citation monitoring, and organic conversion attribution dashboards.' }
     ],
     faqs: [
       {
         question: 'How soon can we expect organic search ranking results?',
-        answer: 'Technical fixes (such as resolving indexing blocks and Core Web Vitals) often yield visible improvements within 4 to 6 weeks. Broad keyword authority typically compounds over 3 to 6 months of consistent publishing.'
+        answer: 'Technical fixes (such as resolving indexing blocks, canonical mismatches, schema gaps, and Core Web Vitals) often yield visible improvements within 4 to 6 weeks. Broad keyword authority typically compounds over 3 to 6 months of consistent publishing.'
+      },
+      {
+        question: 'What is the difference between SEO, AEO, and GEO?',
+        answer: 'Traditional SEO ranks web pages in Google blue links. Answer Engine Optimization (AEO) structures direct, factual answers and FAQPage schemas for Google Featured Snippets and voice assistants. Generative Engine Optimization (GEO) builds entity clarity, structured citations, and llms.txt documentation so AI platforms like ChatGPT, Gemini, and Perplexity recommend your company in synthesized answers.'
+      },
+      {
+        question: 'Why does Next.js technical architecture help search rankings?',
+        answer: 'Server-rendered HTML lets search crawlers and AI bots read complete content immediately on the first HTTP request without waiting for client-side JavaScript execution, resulting in superior crawl efficiency and lower Time to First Byte.'
       }
     ]
   },
@@ -162,6 +247,19 @@ export const servicesData: ServiceDetail[] = [
     imageUrl: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1200&q=80',
     summary: 'Precision performance marketing, conversion funnels, and data analytics.',
     description: 'We build data-driven customer acquisition funnels that convert visitors into loyal clients. Combining precision paid acquisition with high-converting landing pages and automated retention sequences.',
+    idealFor: 'Growth-stage brands seeking lower CAC & automated lead nurturing',
+    timeline: '2–3 weeks funnel launch · continuous optimization',
+    keyMetric: 'Full revenue attribution · High-intent landing funnel CRO',
+    seoTitle: 'Digital Marketing, Conversion Funnels & Performance Growth Systems',
+    seoDescription: 'Data-driven digital marketing, Google & Meta acquisition funnels, conversion rate optimization (CRO), email lifecycle automation, and attribution analytics.',
+    keywords: [
+      'digital marketing agency India',
+      'performance marketing services',
+      'conversion rate optimization CRO',
+      'B2B lead generation funnels',
+      'marketing automation CRM',
+      'Google Ads and Meta Ads management Ahmedabad',
+    ],
     disciplines: ['Performance advertising', 'Conversion rate optimization (CRO)', 'Email marketing automation', 'Lifecycle analytics'],
     deliverables: [
       'Multi-channel acquisition strategy across Google, Meta, and LinkedIn',
@@ -179,7 +277,15 @@ export const servicesData: ServiceDetail[] = [
     faqs: [
       {
         question: 'Do you manage ad creative as well as technical analytics?',
-        answer: 'Yes. We craft the copy, graphic design, and landing pages in addition to tracking pixels and conversion API setups, providing a turnkey growth solution.'
+        answer: 'Yes. We craft the copy, graphic design, and landing pages in addition to tracking pixels, server-side conversion APIs, and CRM attribution setups, providing a turnkey growth solution.'
+      },
+      {
+        question: 'How do you connect marketing leads with sales automation?',
+        answer: 'Every lead captured from ads or landing pages triggers an automated webhook that enriches contact details, logs records in your CRM, and sends instant WhatsApp or calendar booking invitations.'
+      },
+      {
+        question: 'Which ad channels does Anvaya Automation manage?',
+        answer: 'We manage high-intent search campaigns on Google Ads, targeted B2B campaigns on LinkedIn, and creative performance funnels across Meta (Instagram & Facebook).'
       }
     ]
   }

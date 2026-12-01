@@ -1,81 +1,85 @@
 import { MetadataRoute } from 'next';
+import { siteConfig } from '@/data/siteData';
 import { servicesData } from '@/data/servicesData';
 import { projectsData } from '@/data/projectsData';
 import { blogsData } from '@/data/blogsData';
+import { parseMonthYearToIso } from '@/lib/schema';
 
-const BASE_URL = 'https://anvayaautomation.com';
+const BASE_URL = siteConfig.url;
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date('2026-12-01T00:00:00.000Z');
+
   const staticRoutes: MetadataRoute.Sitemap = [
     {
-      url: `${BASE_URL}`,
-      lastModified: new Date(),
+      url: BASE_URL,
+      lastModified: now,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
       url: `${BASE_URL}/services`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 0.9,
+      priority: 0.95,
     },
     {
       url: `${BASE_URL}/projects`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${BASE_URL}/blog`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${BASE_URL}/about`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'monthly',
-      priority: 0.7,
+      priority: 0.8,
     },
     {
       url: `${BASE_URL}/contact`,
-      lastModified: new Date(),
+      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${BASE_URL}/privacy`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.4,
     },
     {
       url: `${BASE_URL}/terms`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
+      lastModified: now,
+      changeFrequency: 'yearly',
+      priority: 0.4,
     },
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = servicesData.map((service) => ({
     url: `${BASE_URL}/services/${service.slug}`,
-    lastModified: new Date(),
+    lastModified: now,
     changeFrequency: 'weekly',
-    priority: 0.85,
+    priority: 0.9,
   }));
 
   const projectRoutes: MetadataRoute.Sitemap = projectsData.map((project) => ({
     url: `${BASE_URL}/projects/${project.slug}`,
-    lastModified: new Date(),
+    lastModified: now,
     changeFrequency: 'monthly',
-    priority: 0.75,
+    priority: 0.8,
   }));
 
   const blogRoutes: MetadataRoute.Sitemap = blogsData.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: new Date(),
+    lastModified: new Date(parseMonthYearToIso(post.date)),
     changeFrequency: 'monthly',
-    priority: 0.75,
+    priority: 0.8,
   }));
 
   return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...blogRoutes];

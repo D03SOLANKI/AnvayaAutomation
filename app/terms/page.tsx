@@ -4,8 +4,24 @@ import { ArrowLeft, ShieldCheck, Mail, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/data/siteData';
 
 export const metadata = {
-  title: 'Terms of Service — Anvaya Automation',
+  title: 'Terms of Service',
   description: 'Terms of Service governing engineering engagements, intellectual property ownership, and client deliverables with Anvaya Automation.',
+  alternates: {
+    canonical: 'https://www.anvayaautomation.com/terms',
+  },
+  openGraph: {
+    type: 'website',
+    title: 'Terms of Service | Anvaya Automation',
+    description: 'Terms of Service governing engineering engagements, IP ownership, and client deliverables.',
+    url: 'https://www.anvayaautomation.com/terms',
+    images: [{ url: siteConfig.ogImageUrl, width: 1200, height: 630, alt: 'Anvaya Automation Terms of Service' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms of Service | Anvaya Automation',
+    description: '100% client IP ownership and clear engineering deliverables.',
+    images: [siteConfig.ogImageUrl],
+  },
 };
 
 export default function TermsPage() {
