@@ -8,6 +8,7 @@ import { FloatingCallPill } from '@/components/ui/FloatingCallPill';
 import { StrategyModal } from '@/components/ui/StrategyModal';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { FirstVisitLoader } from '@/components/ui/FirstVisitLoader';
+import { Analytics } from '@vercel/analytics/next';
 import { siteConfig } from '@/data/siteData';
 import { getGlobalEntityGraphSchema } from '@/lib/schema';
 
@@ -123,6 +124,7 @@ export default function RootLayout({
           <FloatingCallPill />
           <StrategyModal />
         </SmoothScroll>
+        <Analytics />
       </body>
     </html>
   );
